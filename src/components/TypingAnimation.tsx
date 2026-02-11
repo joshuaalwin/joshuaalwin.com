@@ -10,8 +10,8 @@ const phrases = [
     "AI Security Researcher",
 ];
 
-const TYPING_SPEED = 60;
-const DELETING_SPEED = 35;
+const TYPING_SPEED = 55;
+const DELETING_SPEED = 30;
 const PAUSE_DURATION = 3000;
 
 export default function TypingAnimation() {
@@ -26,11 +26,9 @@ export default function TypingAnimation() {
         if (isPaused) return;
 
         if (!isDeleting) {
-            // Typing forward
             if (displayText.length < currentPhrase.length) {
                 setDisplayText(currentPhrase.slice(0, displayText.length + 1));
             } else {
-                // Finished typing - pause
                 setIsPaused(true);
                 setTimeout(() => {
                     setIsPaused(false);
@@ -38,11 +36,9 @@ export default function TypingAnimation() {
                 }, PAUSE_DURATION);
             }
         } else {
-            // Deleting
             if (displayText.length > 0) {
                 setDisplayText(displayText.slice(0, -1));
             } else {
-                // Finished deleting - move to next phrase
                 setIsDeleting(false);
                 setCurrentPhraseIndex((prev) => (prev + 1) % phrases.length);
             }
@@ -62,16 +58,19 @@ export default function TypingAnimation() {
         <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="flex items-center min-h-[2rem] md:min-h-[2.5rem]"
+            transition={{ duration: 0.4, delay: 0.3 }}
+            className="flex items-center min-h-[1.75rem] md:min-h-[2rem]"
         >
-            <span className="text-terminal-green font-mono text-lg md:text-2xl tracking-tight">
+            <span
+                className="text-terminal-green text-base md:text-xl tracking-tight"
+                style={{ textShadow: "0 0 8px rgba(0, 255, 0, 0.3)" }}
+            >
                 {displayText}
             </span>
             <motion.span
-                className="inline-block w-[2px] h-6 md:h-8 bg-terminal-green ml-[2px]"
+                className="inline-block w-[2px] h-5 md:h-6 bg-terminal-green ml-[1px]"
                 animate={{ opacity: [1, 0] }}
-                transition={{ duration: 0.8, repeat: Infinity, repeatType: "reverse" }}
+                transition={{ duration: 0.7, repeat: Infinity, repeatType: "reverse" }}
             />
         </motion.div>
     );

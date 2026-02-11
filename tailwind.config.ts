@@ -13,32 +13,21 @@ const config: Config = {
         foreground: "#e5e5e5",
         "terminal-green": "#00ff00",
         "terminal-green-dim": "#00cc00",
-        "surface": "#111111",
-        "surface-light": "#1a1a1a",
-        "border-color": "#222222",
-        "text-muted": "#888888",
+        surface: "#0f0f0f",
+        "surface-light": "#141414",
+        "border-color": "#1a1a1a",
+        "text-muted": "#666666",
       },
       fontFamily: {
-        sans: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
-        mono: ["var(--font-geist-mono)", "monospace"],
+        mono: ["var(--font-mono)", "JetBrains Mono", "Fira Code", "monospace"],
       },
       animation: {
-        "blink": "blink 1s step-end infinite",
-        "fade-in": "fadeIn 0.6s ease-out forwards",
-        "slide-up": "slideUp 0.6s ease-out forwards",
+        blink: "blink 1s step-end infinite",
       },
       keyframes: {
         blink: {
           "0%, 100%": { opacity: "1" },
           "50%": { opacity: "0" },
-        },
-        fadeIn: {
-          "0%": { opacity: "0" },
-          "100%": { opacity: "1" },
-        },
-        slideUp: {
-          "0%": { opacity: "0", transform: "translateY(20px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
         },
       },
     },
