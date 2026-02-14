@@ -18,7 +18,7 @@ export default function Header() {
     return (
         <header className="sticky top-0 z-50 w-full border-b border-border-color bg-background/90 backdrop-blur-md">
             <nav
-                className="px-8 md:px-12 h-14 flex items-center justify-between"
+                className="px-8 md:px-12 h-16 flex items-center justify-between"
                 aria-label="Main navigation"
             >
                 {/* Left side: Logo + Nav Links */}
@@ -26,7 +26,7 @@ export default function Header() {
                     {/* Logo */}
                     <Link
                         href="/"
-                        className="text-sm font-medium text-foreground hover:text-terminal-green transition-colors duration-300 shrink-0"
+                        className="text-base font-medium text-foreground hover:text-terminal-green transition-colors duration-300 shrink-0"
                     >
                         <span className="text-terminal-green">~/</span>t3rminux
                     </Link>
@@ -37,7 +37,7 @@ export default function Header() {
                             <li key={link.href}>
                                 <Link
                                     href={link.href}
-                                    className="relative text-xs text-text-muted hover:text-terminal-green transition-colors duration-300 group"
+                                    className="relative text-sm text-text-muted hover:text-terminal-green transition-colors duration-300 group"
                                 >
                                     {link.label}
                                     <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-terminal-green transition-all duration-300 group-hover:w-full" />
@@ -100,7 +100,7 @@ export default function Header() {
                                 >
                                     <Link
                                         href={link.href}
-                                        className="text-xs text-text-muted hover:text-terminal-green transition-colors duration-300"
+                                        className="text-sm text-text-muted hover:text-terminal-green transition-colors duration-300"
                                         onClick={() => setIsMobileMenuOpen(false)}
                                     >
                                         <span className="text-terminal-green mr-2">&gt;</span>
