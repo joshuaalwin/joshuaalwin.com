@@ -37,32 +37,26 @@ const contactMethods = [
     },
 ];
 
-const quickLinks = [
+const platforms = [
     {
-        label: "Medium Blog",
+        label: "Medium",
         href: "https://medium.com/@joshuaalwin",
-        icon: (
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z" />
-            </svg>
+        logo: (
+            <img src="/logos/medium.png" alt="Medium" className="w-10 h-10 object-contain" />
         ),
     },
     {
         label: "Hack The Box",
         href: "https://hackthebox.com",
-        icon: (
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M11.996 0a.842.842 0 0 0-.418.111L1.972 5.864a.842.842 0 0 0-.424.73v11.51a.842.842 0 0 0 .424.73l9.606 5.745a.842.842 0 0 0 .848 0l9.606-5.745a.842.842 0 0 0 .424-.73V6.594a.842.842 0 0 0-.424-.73L12.426.111A.842.842 0 0 0 11.996 0zm0 2.222 7.762 4.642v2.391l-3.834-2.293a.842.842 0 0 0-.849 0l-3.903 2.334a.842.842 0 0 0-.424.731v4.707a.842.842 0 0 0 .424.73l3.903 2.335a.842.842 0 0 0 .849 0l3.834-2.293v2.391l-7.762 4.642-7.762-4.642V6.864zm4.924 5.478 3.006 1.798v3.602l-3.006 1.798-3.006-1.798v-3.602z" />
-            </svg>
+        logo: (
+            <img src="/logos/hackthebox.png" alt="Hack The Box" className="w-12 h-12 object-contain" />
         ),
     },
     {
         label: "TryHackMe",
         href: "https://tryhackme.com",
-        icon: (
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M10.705 0C7.54 0 4.902 2.285 4.349 5.291a4.525 4.525 0 0 0-4.33 4.513c0 2.498 2.022 4.524 4.52 4.524h.95v-1.322h-.95a3.2 3.2 0 0 1-3.198-3.202 3.2 3.2 0 0 1 3.198-3.201h.66l.073-.66C5.62 3.26 7.906 1.322 10.706 1.322c2.638 0 4.829 1.718 5.494 4.085l.193.66.66-.072a2.89 2.89 0 0 1 3.16 2.878 2.89 2.89 0 0 1-2.885 2.886h-.876v1.322h.876a4.213 4.213 0 0 0 4.207-4.208 4.213 4.213 0 0 0-4.207-4.208 4.213 4.213 0 0 0-.537.036C16.252 1.834 13.704 0 10.705 0zM8.39 10.627v7.13l-2.276-2.276-.934.934 3.872 3.872 3.872-3.872-.934-.934-2.278 2.276v-7.13zm5.024 1.384v7.13l-2.276-2.277-.935.935L14.075 21.67l3.872-3.87-.934-.935-2.278 2.276v-7.13z" />
-            </svg>
+        logo: (
+            <img src="/logos/tryhackme.png" alt="TryHackMe" className="w-10 h-10 object-contain" />
         ),
     },
 ];
@@ -73,83 +67,86 @@ export default function ContactSection() {
 
     return (
         <div ref={ref}>
-            {/* Headline */}
-            <motion.div
-                className="mb-10"
-                initial={{ opacity: 0, y: 16 }}
-                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-                transition={{ duration: 0.6, ease: "easeOut" }}
-            >
-                <h3
-                    className="text-2xl sm:text-3xl font-extrabold text-foreground leading-[1.2] tracking-tight mb-4"
-                    style={{ fontFamily: "system-ui, -apple-system, sans-serif" }}
-                >
-                    Let&apos;s connect and{" "}
-                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-terminal-green to-terminal-green-dim">
-                        build something together.
-                    </span>
-                </h3>
-                <p className="text-foreground/45 text-sm leading-[2] max-w-xl font-mono">
-                    Whether it&apos;s a security engagement, research collaboration, or
-                    just a conversation about offensive security, I&apos;m always open to
-                    connect.
-                </p>
-            </motion.div>
-
             {/* Two-column layout */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
-                {/* Left — Contact methods */}
-                <div className="flex flex-col gap-3">
-                    {contactMethods.map((method, index) => (
-                        <motion.a
-                            key={method.label}
-                            href={method.href}
-                            target={method.href.startsWith("mailto") ? undefined : "_blank"}
-                            rel="noopener noreferrer"
-                            className="group flex items-center gap-4 rounded-lg border-l-2 border-terminal-green/40 bg-foreground/[0.03] pl-4 pr-5 py-4 transition-all duration-300 hover:border-terminal-green hover:bg-terminal-green/[0.05] hover:translate-x-1"
-                            initial={{ opacity: 0, x: -12 }}
-                            animate={
-                                isInView
-                                    ? { opacity: 1, x: 0 }
-                                    : { opacity: 0, x: -12 }
-                            }
-                            transition={{
-                                duration: 0.4,
-                                delay: 0.2 + index * 0.1,
-                                ease: "easeOut",
-                            }}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14">
+                {/* Left — Headline + Contact methods */}
+                <div>
+                    {/* Headline */}
+                    <motion.div
+                        className="mb-8"
+                        initial={{ opacity: 0, y: 16 }}
+                        animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+                        transition={{ duration: 0.6, ease: "easeOut" }}
+                    >
+                        <h3
+                            className="text-2xl sm:text-3xl font-extrabold text-foreground leading-[1.2] tracking-tight mb-4"
+                            style={{ fontFamily: "system-ui, -apple-system, sans-serif" }}
                         >
-                            <div className="flex-shrink-0 w-10 h-10 rounded-full bg-terminal-green/10 border border-terminal-green/20 flex items-center justify-center text-terminal-green transition-all duration-300 group-hover:bg-terminal-green/20 group-hover:border-terminal-green/40 group-hover:shadow-[0_0_12px_rgba(0,255,0,0.15)]">
-                                {method.icon}
-                            </div>
-                            <div className="min-w-0">
-                                <span className="text-foreground/40 text-[11px] font-mono uppercase tracking-wider">
-                                    {method.label}
-                                </span>
-                                <p className="text-foreground text-sm font-mono mt-0.5 group-hover:text-terminal-green transition-colors duration-300 truncate">
-                                    {method.value}
-                                </p>
-                            </div>
-                            <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                width="16"
-                                height="16"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="1.5"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                className="ml-auto text-foreground/20 group-hover:text-terminal-green/60 transition-all duration-300 group-hover:translate-x-1"
+                            Let&apos;s connect and{" "}
+                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-terminal-green to-terminal-green-dim">
+                                build something together.
+                            </span>
+                        </h3>
+                        <p className="text-foreground/45 text-sm leading-[2] max-w-xl font-mono">
+                            Whether it&apos;s a security engagement, research collaboration, or
+                            just a conversation about offensive security, I&apos;m always open to
+                            connect.
+                        </p>
+                    </motion.div>
+
+                    {/* Contact methods */}
+                    <div className="flex flex-col gap-3">
+                        {contactMethods.map((method, index) => (
+                            <motion.a
+                                key={method.label}
+                                href={method.href}
+                                target={method.href.startsWith("mailto") ? undefined : "_blank"}
+                                rel="noopener noreferrer"
+                                className="group flex items-center gap-4 rounded-lg border border-border-color/30 bg-surface/40 px-5 py-4 transition-all duration-300 hover:border-terminal-green/40 hover:bg-terminal-green/[0.05] hover:shadow-[0_0_20px_rgba(0,255,0,0.06)]"
+                                initial={{ opacity: 0, x: -12 }}
+                                animate={
+                                    isInView
+                                        ? { opacity: 1, x: 0 }
+                                        : { opacity: 0, x: -12 }
+                                }
+                                transition={{
+                                    duration: 0.4,
+                                    delay: 0.2 + index * 0.1,
+                                    ease: "easeOut",
+                                }}
                             >
-                                <path d="M5 12h14" />
-                                <path d="m12 5 7 7-7 7" />
-                            </svg>
-                        </motion.a>
-                    ))}
+                                <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-terminal-green/10 border border-terminal-green/20 flex items-center justify-center text-terminal-green transition-all duration-300 group-hover:bg-terminal-green/20 group-hover:border-terminal-green/40 group-hover:shadow-[0_0_12px_rgba(0,255,0,0.15)]">
+                                    {method.icon}
+                                </div>
+                                <div className="min-w-0 flex-1">
+                                    <span className="text-foreground/40 text-[11px] font-mono uppercase tracking-wider">
+                                        {method.label}
+                                    </span>
+                                    <p className="text-foreground text-sm font-mono mt-0.5 group-hover:text-terminal-green transition-colors duration-300 truncate">
+                                        {method.value}
+                                    </p>
+                                </div>
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="16"
+                                    height="16"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="1.5"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    className="text-foreground/15 group-hover:text-terminal-green/60 transition-all duration-300 group-hover:translate-x-1"
+                                >
+                                    <path d="M5 12h14" />
+                                    <path d="m12 5 7 7-7 7" />
+                                </svg>
+                            </motion.a>
+                        ))}
+                    </div>
                 </div>
 
-                {/* Right — Terminal-style message + quick links */}
+                {/* Right — Terminal + Platforms */}
                 <motion.div
                     initial={{ opacity: 0, y: 16 }}
                     animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
@@ -157,7 +154,7 @@ export default function ContactSection() {
                     className="flex flex-col gap-6"
                 >
                     {/* Terminal card */}
-                    <div className="rounded-lg border border-terminal-green/20 bg-background overflow-hidden">
+                    <div className="rounded-xl border border-terminal-green/20 bg-background overflow-hidden">
                         {/* Terminal header */}
                         <div className="flex items-center gap-2 px-4 py-2.5 border-b border-terminal-green/15 bg-terminal-green/[0.03]">
                             <div className="flex gap-1.5">
@@ -170,26 +167,35 @@ export default function ContactSection() {
                             </span>
                         </div>
                         {/* Terminal body */}
-                        <div className="p-4 font-mono text-xs leading-[2]">
+                        <div className="p-5 font-mono text-xs leading-[2.2]">
                             <p className="text-terminal-green/60">
                                 <span className="text-terminal-green">$</span> cat status.txt
                             </p>
-                            <p className="text-foreground/50 mt-1">
-                                🟢 Open to security consulting & red team roles
+                            <p className="text-foreground/50 mt-1 flex items-center gap-2">
+                                <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
+                                Open to AppSec, Security Engineering &amp; Offensive Security roles
                             </p>
-                            <p className="text-foreground/50">
-                                🟢 Available for research collaborations
+                            <p className="text-foreground/50 flex items-center gap-2">
+                                <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
+                                Available for research collaborations
                             </p>
-                            <p className="text-foreground/50">
-                                🟢 CTF team invites welcome
+                            <p className="text-foreground/50 flex items-center gap-2">
+                                <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
+                                CTF team invites welcome
                             </p>
-                            <p className="text-terminal-green/60 mt-3">
+                            <p className="text-terminal-green/60 mt-4">
                                 <span className="text-terminal-green">$</span> echo $LOCATION
                             </p>
                             <p className="text-foreground/50 mt-1">
                                 College Park, MD / Open to remote
                             </p>
-                            <p className="text-terminal-green/60 mt-3">
+                            <p className="text-terminal-green/60 mt-4">
+                                <span className="text-terminal-green">$</span> echo $RESPONSE_TIME
+                            </p>
+                            <p className="text-foreground/50 mt-1">
+                                Usually within 24 hours ⚡
+                            </p>
+                            <p className="text-terminal-green/60 mt-4">
                                 <span className="text-terminal-green">$</span>{" "}
                                 <motion.span
                                     className="inline-block w-2 h-3.5 bg-terminal-green/70 align-middle"
@@ -204,27 +210,27 @@ export default function ContactSection() {
                         </div>
                     </div>
 
-                    {/* Quick links */}
+                    {/* Platform links */}
                     <div>
-                        <div className="flex items-center gap-3 mb-3">
+                        <div className="flex items-center gap-3 mb-4">
                             <span className="text-terminal-green text-xs font-mono uppercase tracking-widest">
                                 Also find me on
                             </span>
                             <span className="flex-1 h-px bg-terminal-green/25" />
                         </div>
-                        <div className="flex flex-wrap gap-2">
-                            {quickLinks.map((link, index) => (
+                        <div className="grid grid-cols-3 gap-3">
+                            {platforms.map((platform, index) => (
                                 <motion.a
-                                    key={link.label}
-                                    href={link.href}
+                                    key={platform.label}
+                                    href={platform.href}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="group flex items-center gap-2 rounded-md border border-border-color/40 bg-foreground/[0.02] px-3 py-2 text-foreground/50 text-xs font-mono transition-all duration-300 hover:border-terminal-green/30 hover:text-terminal-green hover:bg-terminal-green/[0.04]"
-                                    initial={{ opacity: 0, y: 8 }}
+                                    className="group flex flex-col items-center gap-3 rounded-xl border border-border-color/30 bg-surface/40 px-5 py-6 transition-all duration-300 hover:border-terminal-green/40 hover:bg-terminal-green/[0.05] hover:shadow-[0_0_20px_rgba(0,255,0,0.06)]"
+                                    initial={{ opacity: 0, y: 10 }}
                                     animate={
                                         isInView
                                             ? { opacity: 1, y: 0 }
-                                            : { opacity: 0, y: 8 }
+                                            : { opacity: 0, y: 10 }
                                     }
                                     transition={{
                                         duration: 0.3,
@@ -232,10 +238,12 @@ export default function ContactSection() {
                                         ease: "easeOut",
                                     }}
                                 >
-                                    <span className="text-foreground/30 group-hover:text-terminal-green/60 transition-colors duration-300">
-                                        {link.icon}
+                                    <span className="h-12 flex items-center justify-center transition-all duration-300 group-hover:scale-110">
+                                        {platform.logo}
                                     </span>
-                                    {link.label}
+                                    <span className="text-foreground/50 text-[11px] font-mono group-hover:text-terminal-green transition-colors duration-300">
+                                        {platform.label}
+                                    </span>
                                 </motion.a>
                             ))}
                         </div>

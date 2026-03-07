@@ -2,6 +2,7 @@ import HeroSection from "@/components/HeroSection";
 import Section from "@/components/Section";
 import AboutSection from "@/components/AboutSection";
 import ExperienceTimeline from "@/components/ExperienceTimeline";
+import ProjectsSection from "@/components/ProjectsSection";
 import BlogSection from "@/components/BlogSection";
 import CertificationsSection from "@/components/CertificationsSection";
 import ContactSection from "@/components/ContactSection";
@@ -21,6 +22,12 @@ export default function Home() {
             <Section id="experience" delay={0.05} fullPage>
                 <h2 className="section-heading">Experience</h2>
                 <ExperienceTimeline />
+            </Section>
+
+            {/* Projects */}
+            <Section id="projects" delay={0.08} fullPage>
+                <h2 className="section-heading">Projects</h2>
+                <ProjectsSection />
             </Section>
 
             {/* Certifications */}

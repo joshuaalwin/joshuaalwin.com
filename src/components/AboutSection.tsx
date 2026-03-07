@@ -7,7 +7,7 @@ const education = [
     {
         degree: "M.S. in Cybersecurity Engineering",
         university: "University of Maryland, College Park",
-        years: "2023 – Present",
+        years: "2024 – Present",
         logo: "/logos/UMD.png",
     },
     {
@@ -19,6 +19,28 @@ const education = [
 ];
 
 const extras = [
+    {
+        title: "Bugcrowd x HTB CTF Winner",
+        subtitle: "Student CTF champion as T3rminux",
+        icon: (
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
+                <polyline points="14 2 14 8 20 8" />
+                <path d="m9 15 2 2 4-4" />
+            </svg>
+        ),
+    },
+    {
+        title: "TryHackMe Top 1500",
+        subtitle: "Global ranking out of 3M+ users",
+        icon: (
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M8 6l4-4 4 4" />
+                <path d="M12 2v10.3" />
+                <path d="M4 13.5C4 18 8 22 12 22s8-4 8-8.5" />
+            </svg>
+        ),
+    },
     {
         title: "2× KPMG Awards",
         subtitle: "Applause & Encore Award recipient",
@@ -33,17 +55,6 @@ const extras = [
             </svg>
         ),
     },
-    {
-        title: "3+ CTF Wins",
-        subtitle: "Active competitor & team player",
-        icon: (
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
-                <polyline points="14 2 14 8 20 8" />
-                <path d="m9 15 2 2 4-4" />
-            </svg>
-        ),
-    },
 ];
 
 export default function AboutSection() {
@@ -52,55 +63,76 @@ export default function AboutSection() {
 
     return (
         <div ref={ref}>
-            {/* Headline (full width) */}
-            <motion.div
-                className="mb-8"
-                initial={{ opacity: 0, y: 16 }}
-                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-                transition={{ duration: 0.6, ease: "easeOut" }}
-            >
-                <h3
-                    className="text-2xl sm:text-3xl font-extrabold text-foreground leading-[1.2] tracking-tight"
-                    style={{ fontFamily: "system-ui, -apple-system, sans-serif" }}
-                >
-                    Offensive security professional turning institutional experience into{" "}
-                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-terminal-green to-terminal-green-dim">
-                        real-world impact.
-                    </span>
-                </h3>
-            </motion.div>
-
-            {/* Two-column layout: Bio + Education */}
+            {/* Two-column layout: Headline+Bio left, Education+Highlights right */}
             <div className="grid grid-cols-1 lg:grid-cols-[1fr_0.7fr] gap-10 lg:gap-14">
-                {/* Left — Bio */}
-                <motion.div
-                    className="space-y-6"
-                    initial={{ opacity: 0, y: 16 }}
-                    animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-                    transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
-                >
-                    <p className="text-foreground/55 text-sm leading-[2.1]">
-                        I&apos;m a cybersecurity graduate student at the University of
-                        Maryland with hands-on industry experience at Google and KPMG, where
-                        I worked as a security consultant and earned two internal awards. My
-                        focus sits at the intersection of application security, cloud
-                        security, and AI security, areas I&apos;ve worked in professionally,
-                        studied academically, and taught as a TA for graduate-level courses
-                        in cloud security and penetration testing.
-                    </p>
+                {/* Left — Headline + Bio */}
+                <div>
+                    <motion.div
+                        className="mb-8"
+                        initial={{ opacity: 0, y: 16 }}
+                        animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+                        transition={{ duration: 0.6, ease: "easeOut" }}
+                    >
+                        <h3
+                            className="text-2xl sm:text-3xl font-extrabold text-foreground leading-[1.2] tracking-tight"
+                            style={{ fontFamily: "system-ui, -apple-system, sans-serif" }}
+                        >
+                            Security is a mindset,{" "}
+                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-terminal-green to-terminal-green-dim">
+                                not a checklist.
+                            </span>
+                        </h3>
+                    </motion.div>
+                    {/* Left — Bio */}
+                    <motion.div
+                        className="space-y-6"
+                        initial={{ opacity: 0, y: 16 }}
+                        animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+                        transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
+                    >
+                        <p className="text-foreground/55 text-sm leading-[2.1]">
+                            I&apos;m a security engineer who{" "}
+                            <span className="text-foreground/80 font-semibold">thinks like an attacker</span>.
+                            At{" "}
+                            <span className="font-bold"><span style={{ color: '#4285F4' }}>G</span><span style={{ color: '#EA4335' }}>o</span><span style={{ color: '#FBBC05' }}>o</span><span style={{ color: '#4285F4' }}>g</span><span style={{ color: '#34A853' }}>l</span><span style={{ color: '#EA4335' }}>e</span></span> and{" "}
+                            <span className="font-bold" style={{ color: '#1A73E8' }}>KPMG</span>,
+                            I broke into web apps, APIs, cloud environments, and Active
+                            Directory networks, uncovering critical vulnerabilities across
+                            systems serving millions of users. Now, I&apos;m channeling
+                            that same offensive mindset into a Master&apos;s in{" "}
+                            <span className="text-foreground/80 font-semibold">Cybersecurity Engineering</span>{" "}
+                            at the University of Maryland, going deeper into{" "}
+                            <span className="text-terminal-green/70 font-semibold">AI security</span> and the
+                            evolving threat landscape around machine learning.
+                        </p>
 
-                    <p className="text-foreground/55 text-sm leading-[2.1]">
-                        I think like an attacker, operate like a consultant, and build like an
-                        engineer. Outside of work and research I compete in CTFs, which keeps
-                        my skills sharp and my thinking adversarial.
-                    </p>
+                        <p className="text-foreground/55 text-sm leading-[2.1]">
+                            I compete in CTFs under the alias{" "}
+                            <span className="text-terminal-green/70 font-semibold">T3rminux</span>{" "}
+                            and recently won the{" "}
+                            <span className="text-foreground/80 font-semibold">Bugcrowd Student CTF</span>.
+                            That same adversarial energy carries into my
+                            role as a graduate teaching assistant, where I design CTF challenges
+                            and hands-on labs for courses in penetration testing and cloud
+                            security. I&apos;ve also built an ML Security labs
+                            repository exploring how machine learning intersects with offensive
+                            tooling. Right now, I&apos;m deepening my expertise in{" "}
+                            <span className="text-terminal-green/70 font-semibold">AI security</span> while
+                            sharpening my existing knowledge in offensive security techniques.
+                        </p>
 
-                    <p className="text-foreground/55 text-sm leading-[2.1]">
-                        Currently building an ML Security labs repository and exploring how
-                        machine learning intersects with offensive tooling, because the next
-                        generation of threats won&apos;t be purely human.
-                    </p>
-                </motion.div>
+                        <p className="text-foreground/55 text-sm leading-[2.1]">
+                            I&apos;m finishing my Master&apos;s and actively exploring full-time
+                            opportunities in application security engineering, security
+                            engineering, and offensive security. You&apos;ll also find me at
+                            security conferences like DEF CON, BSides Charm, and Identiverse,
+                            connecting with the community and staying sharp. If your team needs
+                            someone who breaks things with purpose and builds things that
+                            last &mdash;{" "}
+                            <span className="text-terminal-green/70 font-semibold">let&apos;s make it happen.</span>
+                        </p>
+                    </motion.div>
+                </div>
 
                 {/* Right — Education + Highlights */}
                 <motion.div

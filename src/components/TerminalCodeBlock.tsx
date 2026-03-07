@@ -11,26 +11,34 @@ interface Segment {
 }
 
 const segments: Segment[] = [
-    { type: "command", text: "nmap -sV joshua-alwin.com", prompt: true },
+    { type: "command", text: "whoami --verbose", prompt: true },
     { type: "pause", text: "" },
-    { type: "output", text: "Starting Nmap scan on human..." },
+    { type: "output", text: "[*] Joshua Alwin" },
+    { type: "output", text: "[*] M.S. Cybersecurity — University of Maryland" },
+    { type: "output", text: "[*] Teaching Assistant, Penetration Testing (Current)" },
+    { type: "output", text: "[*] Focus: Offensive Security | Security Engineering | Cloud Security | AI Security" },
+    { type: "output", text: "[*] CTF Player: T3rminux" },
     { type: "output", text: "" },
-    { type: "output", text: "PORT     STATE  SERVICE        VERSION" },
-    { type: "output", text: "22/tcp   open   communication  Coffee-driven" },
-    { type: "output", text: "80/tcp   open   http           Dad-jokes API v2.0" },
-    { type: "output", text: "443/tcp  open   ssl            Secure (mostly)" },
-    { type: "output", text: "1337/tcp open   hacking        Professional" },
-    { type: "output", text: "9001/tcp closed sleep          Service unavailable" },
-    { type: "output", text: "" },
-    { type: "output", text: "OS detection: Runs on caffeine and curiosity" },
-    { type: "output", text: "" },
-    { type: "command", text: "./scan_skills.sh", prompt: true },
+    { type: "command", text: "cat /etc/skills.conf", prompt: true },
     { type: "pause", text: "" },
-    { type: "output", text: "[*] Scanning capability matrix..." },
-    { type: "output", text: "[+] 50+ Systems Compromised (ethically)" },
-    { type: "output", text: "[+] Vulnerability Research & Disclosure" },
-    { type: "output", text: "[+] ∞ Bugs Found (including my own code)" },
-    { type: "output", text: "[!] Warning: Obsessed with edge cases" },
+    { type: "output", text: "[Offensive Security]" },
+    { type: "output", text: "  Web/API/Mobile Pentesting, Red Teaming" },
+    { type: "output", text: "  Active Directory Attacks, Cloud Pentesting (AWS/GCP/Azure)" },
+    { type: "output", text: "  Vulnerability Research, Threat Modeling (STRIDE/DREAD)" },
+    { type: "output", text: "" },
+    { type: "output", text: "[Security Engineering]" },
+    { type: "output", text: "  Python, React, CI/CD Security (SAST/SCA)" },
+    { type: "output", text: "  Burp Suite, Cobalt Strike, Metasploit, BloodHound" },
+    { type: "output", text: "  Nmap, Frida, ScoutSuite, Terraform" },
+    { type: "output", text: "" },
+    { type: "command", text: "hashcat --show credentials.db", prompt: true },
+    { type: "pause", text: "" },
+    { type: "output", text: "[+] OSCP+ ............... OffSec [CRACKED]" },
+    { type: "output", text: "[+] OSWP ................ OffSec [CRACKED]" },
+    { type: "output", text: "[+] CRTP ................ Altered Security [CRACKED]" },
+    { type: "output", text: "[+] AWS SAA ............. Amazon Web Services [CRACKED]" },
+    { type: "output", text: "[+] CEH Practical ....... EC-Council [CRACKED]" },
+    { type: "output", text: "[+] CMPen iOS ........... The SecOps Group [CRACKED]" },
     { type: "output", text: "" },
 ];
 
@@ -178,10 +186,8 @@ export default function TerminalCodeBlock() {
 function colorLine(text: string): string {
     if (text.startsWith("[+]")) return "text-terminal-green/90";
     if (text.startsWith("[*]")) return "text-blue-400/80";
-    if (text.startsWith("[!]")) return "text-yellow-400/80";
-    if (text.startsWith("PORT") || text.startsWith("Starting") || text.startsWith("OS detection"))
-        return "text-foreground/60";
-    if (text.includes("open")) return "text-foreground/50";
-    if (text.includes("closed")) return "text-foreground/30";
+    if (text.startsWith("[Offensive Security]") || text.startsWith("[Security Engineering]"))
+        return "text-terminal-green/90";
+    if (text.startsWith("  ")) return "text-foreground/50";
     return "text-foreground/50";
 }

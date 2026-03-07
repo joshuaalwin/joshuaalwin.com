@@ -57,16 +57,10 @@ export default function ExperienceModal({ entry, onClose }: ExperienceModalProps
                         onClick={(e) => e.stopPropagation()}
                     >
                         {/* Header */}
-                        <div className={`px-6 pt-5 pb-4 border-b bg-gradient-to-b from-terminal-green/[0.03] to-transparent ${entry.featured
-                            ? "border-b-terminal-green/20"
-                            : "border-b-border-color/15"
-                            }`}>
+                        <div className="px-6 pt-5 pb-4 border-b border-b-border-color/15 bg-gradient-to-b from-terminal-green/[0.03] to-transparent">
                             <div className="flex items-center gap-4">
                                 {/* Logo */}
-                                <div className={`flex-shrink-0 w-16 h-16 rounded-xl bg-white overflow-hidden border flex items-center justify-center p-2 ${entry.featured
-                                    ? "border-terminal-green/30"
-                                    : "border-border-color/40"
-                                    }`}>
+                                <div className="flex-shrink-0 w-16 h-16 rounded-xl bg-white overflow-hidden border border-border-color/40 flex items-center justify-center p-2">
                                     {entry.logo ? (
                                         <img
                                             src={entry.logo}

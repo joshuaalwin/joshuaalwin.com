@@ -5,11 +5,11 @@ export interface ExperienceEntry {
     company: string;
     dateRange: string;
     description: string;
-    featured?: boolean;
     logo?: string;
     expandedDescription?: string;
     highlights?: string[];
     tools?: string[];
+    category: "professional" | "academic";
 }
 
 export const experiences: ExperienceEntry[] = [
@@ -21,7 +21,7 @@ export const experiences: ExperienceEntry[] = [
         dateRange: "May 2025 – Aug 2025",
         description:
             "Embedded with the Mandiant Red Team conducting offensive security engagements for Fortune 500 clients. Built internal tooling used in production red team operations and identified critical vulnerabilities across consumer platforms serving millions of users.",
-        featured: true,
+        category: "professional",
         logo: "/logos/google.svg",
         expandedDescription:
             "Worked directly with the Mandiant Red Team on live offensive engagements targeting enterprise and consumer-facing infrastructure. Combined hands-on vulnerability research with internal tool development, contributing to both client-facing operations and the team's offensive capabilities.",
@@ -53,6 +53,7 @@ export const experiences: ExperienceEntry[] = [
         dateRange: "Jul 2022 – Jul 2024",
         description:
             "Delivered 150+ security assessments across web, API, mobile, and cloud environments for Fortune 500 clients in European and Asian banking sectors. Integrated security tooling into CI/CD pipelines and led threat modeling for applications processing over 1M daily transactions.",
+        category: "professional",
         logo: "/logos/kpmg.svg",
         expandedDescription:
             "Served as a security consultant delivering large-scale assessments for banking and financial services clients across Europe and Asia. Operated across the full spectrum of offensive security, from web and API testing to mobile, cloud, and Active Directory, while embedding security practices into development workflows.",
@@ -93,6 +94,7 @@ export const experiences: ExperienceEntry[] = [
         dateRange: "Jan 2026 – Present",
         description:
             "Supporting graduate-level penetration testing coursework, assisting students with hands-on labs and technical concepts across offensive security domains.",
+        category: "academic",
         logo: "/logos/UMD.png",
         expandedDescription:
             "Supporting the delivery of a graduate-level penetration testing course, helping students bridge the gap between theoretical knowledge and practical offensive security skills.",
@@ -119,6 +121,7 @@ export const experiences: ExperienceEntry[] = [
         dateRange: "Jan 2025 – Jan 2026",
         description:
             "Led lab sessions and supported coursework for graduate cloud security, covering attack surfaces across AWS, GCP, and Azure environments.",
+        category: "academic",
         logo: "/logos/UMD.png",
         expandedDescription:
             "Led lab sessions for a graduate-level cloud security course, introducing students to cloud-native attack surfaces and defense strategies across all three major cloud providers.",
