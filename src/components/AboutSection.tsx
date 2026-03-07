@@ -1,52 +1,50 @@
 "use client";
 
-import { useRef, useEffect, useState } from "react";
+import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 
-const stats = [
-    { value: 50, suffix: "+", label: "Systems Compromised" },
-    { value: 30, suffix: "+", label: "Red Team Engagements" },
-    { value: 12, suffix: "", label: "CVEs Discovered" },
-    { value: 2, suffix: "+", label: "Years Experience" },
+const education = [
+    {
+        degree: "M.S. in Cybersecurity Engineering",
+        university: "University of Maryland, College Park",
+        years: "2023 – Present",
+        logo: "/logos/UMD.png",
+    },
+    {
+        degree: "B.E. in Electronics & Communication Engineering",
+        university: "VIT, Vellore",
+        years: "2018 – 2022",
+        logo: "/logos/Vellore_Institute_of_Technology_seal_2017.svg.png",
+    },
 ];
 
-function AnimatedCounter({
-    target,
-    suffix,
-    isInView,
-}: {
-    target: number;
-    suffix: string;
-    isInView: boolean;
-}) {
-    const [count, setCount] = useState(0);
-
-    useEffect(() => {
-        if (!isInView) return;
-
-        let start = 0;
-        const duration = 1800;
-        const increment = target / (duration / 16);
-        const timer = setInterval(() => {
-            start += increment;
-            if (start >= target) {
-                setCount(target);
-                clearInterval(timer);
-            } else {
-                setCount(Math.floor(start));
-            }
-        }, 16);
-
-        return () => clearInterval(timer);
-    }, [isInView, target]);
-
-    return (
-        <span>
-            {count}
-            {suffix}
-        </span>
-    );
-}
+const extras = [
+    {
+        title: "2× KPMG Awards",
+        subtitle: "Applause & Encore Award recipient",
+        icon: (
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                <path d="M4 22h16" />
+                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20 7 22" />
+                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20 17 22" />
+                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+            </svg>
+        ),
+    },
+    {
+        title: "3+ CTF Wins",
+        subtitle: "Active competitor & team player",
+        icon: (
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
+                <polyline points="14 2 14 8 20 8" />
+                <path d="m9 15 2 2 4-4" />
+            </svg>
+        ),
+    },
+];
 
 export default function AboutSection() {
     const ref = useRef<HTMLDivElement>(null);
@@ -54,105 +52,160 @@ export default function AboutSection() {
 
     return (
         <div ref={ref}>
-            {/* Bio paragraphs */}
+            {/* Headline (full width) */}
             <motion.div
-                className="space-y-4 mb-8"
+                className="mb-8"
                 initial={{ opacity: 0, y: 16 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
                 transition={{ duration: 0.6, ease: "easeOut" }}
             >
-                <p className="text-foreground/70 text-sm leading-relaxed">
-                    I&apos;m a{" "}
-                    <span className="text-foreground font-medium">
-                        25-year-old offensive security professional
+                <h3
+                    className="text-2xl sm:text-3xl font-extrabold text-foreground leading-[1.2] tracking-tight"
+                    style={{ fontFamily: "system-ui, -apple-system, sans-serif" }}
+                >
+                    Offensive security professional turning institutional experience into{" "}
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-terminal-green to-terminal-green-dim">
+                        real-world impact.
                     </span>
-                    , red teamer, and penetration tester with over{" "}
-                    <span className="text-foreground font-medium">
-                        two years of hands-on experience
-                    </span>{" "}
-                    breaking into systems, applications, and cloud environments.
-                    Self-taught from the ground up — I&apos;ve spent years studying
-                    attack techniques, building custom tooling, and sharpening my
-                    craft in live engagements.
-                </p>
-
-                <p className="text-foreground/70 text-sm leading-relaxed">
-                    I specialize in{" "}
-                    <span className="text-terminal-green/80 font-medium">
-                        red team operations
-                    </span>
-                    ,{" "}
-                    <span className="text-terminal-green/80 font-medium">
-                        web &amp; API penetration testing
-                    </span>
-                    ,{" "}
-                    <span className="text-terminal-green/80 font-medium">
-                        cloud security assessments
-                    </span>
-                    , and{" "}
-                    <span className="text-terminal-green/80 font-medium">
-                        adversary simulation
-                    </span>
-                    . My work spans multiple industries — from fintech to healthcare —
-                    with deep expertise in discovering, escalating, and exploiting
-                    high-impact vulnerabilities across complex attack surfaces.
-                </p>
-
-                <p className="text-foreground/70 text-sm leading-relaxed">
-                    Currently exploring the intersection of{" "}
-                    <span className="text-foreground font-medium">
-                        AI and offensive security
-                    </span>
-                    , building autonomous reconnaissance tools, and contributing to
-                    the security community through research and open-source projects.
-                </p>
-
-                <p className="text-foreground/50 text-sm italic mt-2">
-                    Or simply:{" "}
-                    <span className="text-foreground/70 not-italic font-medium">
-                        I break things so you can fix them.
-                    </span>{" "}
-                    <span className="text-terminal-green/50">:)</span>
-                </p>
+                </h3>
             </motion.div>
 
-            {/* Stats grid */}
-            <motion.div
-                className="grid grid-cols-2 sm:grid-cols-4 gap-3"
-                initial={{ opacity: 0, y: 16 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.6, delay: 0.25, ease: "easeOut" }}
-            >
-                {stats.map((stat, index) => (
-                    <motion.div
-                        key={stat.label}
-                        className="group relative rounded-lg border border-border-color/60 bg-surface/50 backdrop-blur-sm px-4 py-4 text-center transition-all duration-300 hover:border-terminal-green/20 hover:bg-surface-light/40 overflow-hidden"
-                        initial={{ opacity: 0, y: 12 }}
-                        animate={isInView ? { opacity: 1, y: 0 } : {}}
-                        transition={{
-                            duration: 0.5,
-                            delay: 0.4 + index * 0.1,
-                            ease: "easeOut",
-                        }}
-                    >
-                        {/* Subtle glow on hover */}
-                        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-[radial-gradient(circle_at_50%_0%,rgba(0,255,0,0.06),transparent_70%)]" />
+            {/* Two-column layout: Bio + Education */}
+            <div className="grid grid-cols-1 lg:grid-cols-[1fr_0.7fr] gap-10 lg:gap-14">
+                {/* Left — Bio */}
+                <motion.div
+                    className="space-y-6"
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+                    transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
+                >
+                    <p className="text-foreground/55 text-sm leading-[2.1]">
+                        I&apos;m a cybersecurity graduate student at the University of
+                        Maryland with hands-on industry experience at Google and KPMG, where
+                        I worked as a security consultant and earned two internal awards. My
+                        focus sits at the intersection of application security, cloud
+                        security, and AI security, areas I&apos;ve worked in professionally,
+                        studied academically, and taught as a TA for graduate-level courses
+                        in cloud security and penetration testing.
+                    </p>
 
-                        <div className="relative">
-                            <div className="text-2xl font-bold text-terminal-green/90 font-mono tracking-tight">
-                                <AnimatedCounter
-                                    target={stat.value}
-                                    suffix={stat.suffix}
-                                    isInView={isInView}
-                                />
-                            </div>
-                            <div className="text-foreground/40 text-xs mt-1 leading-tight">
-                                {stat.label}
-                            </div>
-                        </div>
-                    </motion.div>
-                ))}
-            </motion.div>
+                    <p className="text-foreground/55 text-sm leading-[2.1]">
+                        I think like an attacker, operate like a consultant, and build like an
+                        engineer. Outside of work and research I compete in CTFs, which keeps
+                        my skills sharp and my thinking adversarial.
+                    </p>
+
+                    <p className="text-foreground/55 text-sm leading-[2.1]">
+                        Currently building an ML Security labs repository and exploring how
+                        machine learning intersects with offensive tooling, because the next
+                        generation of threats won&apos;t be purely human.
+                    </p>
+                </motion.div>
+
+                {/* Right — Education + Highlights */}
+                <motion.div
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+                    transition={{ duration: 0.6, delay: 0.25, ease: "easeOut" }}
+                >
+                    {/* Education label */}
+                    <div className="flex items-center gap-3 mb-5">
+                        <span className="text-terminal-green text-xs font-mono uppercase tracking-widest">
+                            Education
+                        </span>
+                        <span className="flex-1 h-px bg-terminal-green/25" />
+                    </div>
+
+                    {/* Education cards */}
+                    <div className="flex flex-col gap-3">
+                        {education.map((item, index) => (
+                            <motion.div
+                                key={item.degree}
+                                className="group relative rounded-lg border-l-2 border-terminal-green/50 bg-foreground/[0.03] pl-4 pr-5 py-4 transition-all duration-300 hover:border-terminal-green hover:bg-terminal-green/[0.04]"
+                                initial={{ opacity: 0, x: 12 }}
+                                animate={
+                                    isInView
+                                        ? { opacity: 1, x: 0 }
+                                        : { opacity: 0, x: 12 }
+                                }
+                                transition={{
+                                    duration: 0.4,
+                                    delay: 0.35 + index * 0.12,
+                                    ease: "easeOut",
+                                }}
+                            >
+                                <div className="flex items-center gap-3.5">
+                                    {/* University logo */}
+                                    <div className="flex-shrink-0 w-12 h-12 rounded-full overflow-hidden bg-white p-1 flex items-center justify-center border border-white/20">
+                                        <img
+                                            src={item.logo}
+                                            alt={item.university}
+                                            className="object-contain w-full h-full"
+                                        />
+                                    </div>
+
+                                    {/* Text */}
+                                    <div className="min-w-0">
+                                        <h4 className="text-foreground text-[13px] font-semibold leading-snug">
+                                            {item.degree}
+                                        </h4>
+                                        <p className="text-foreground/45 text-xs mt-0.5 font-mono">
+                                            {item.university}
+                                        </p>
+                                        <span className="text-foreground/30 text-[11px] font-mono mt-1 inline-block">
+                                            {item.years}
+                                        </span>
+                                    </div>
+                                </div>
+                            </motion.div>
+                        ))}
+                    </div>
+
+                    {/* Highlights label */}
+                    <div className="flex items-center gap-3 mt-6 mb-4">
+                        <span className="text-terminal-green text-xs font-mono uppercase tracking-widest">
+                            Highlights
+                        </span>
+                        <span className="flex-1 h-px bg-terminal-green/25" />
+                    </div>
+
+                    {/* Extra cards */}
+                    <div className="flex flex-col gap-3">
+                        {extras.map((item, index) => (
+                            <motion.div
+                                key={item.title}
+                                className="group relative rounded-lg border-l-2 border-terminal-green/30 bg-foreground/[0.03] pl-4 pr-5 py-3.5 transition-all duration-300 hover:border-terminal-green/60 hover:bg-terminal-green/[0.04]"
+                                initial={{ opacity: 0, x: 12 }}
+                                animate={
+                                    isInView
+                                        ? { opacity: 1, x: 0 }
+                                        : { opacity: 0, x: 12 }
+                                }
+                                transition={{
+                                    duration: 0.4,
+                                    delay: 0.55 + index * 0.12,
+                                    ease: "easeOut",
+                                }}
+                            >
+                                <div className="flex items-center gap-3.5">
+                                    <div className="flex-shrink-0 w-9 h-9 rounded-full bg-terminal-green/10 border border-terminal-green/20 flex items-center justify-center text-terminal-green transition-colors duration-300 group-hover:bg-terminal-green/15 group-hover:border-terminal-green/35">
+                                        {item.icon}
+                                    </div>
+                                    <div className="min-w-0">
+                                        <h4 className="text-foreground text-[13px] font-semibold leading-snug">
+                                            {item.title}
+                                        </h4>
+                                        <p className="text-foreground/40 text-xs mt-0.5 font-mono">
+                                            {item.subtitle}
+                                        </p>
+                                    </div>
+                                </div>
+                            </motion.div>
+                        ))}
+                    </div>
+                </motion.div>
+            </div>
         </div>
     );
 }
+

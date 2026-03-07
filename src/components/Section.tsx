@@ -8,6 +8,7 @@ interface SectionProps {
     className?: string;
     id?: string;
     delay?: number;
+    fullPage?: boolean;
 }
 
 export default function Section({
@@ -15,6 +16,7 @@ export default function Section({
     className = "",
     id,
     delay = 0,
+    fullPage = false,
 }: SectionProps) {
     const ref = useRef<HTMLElement>(null);
     const isInView = useInView(ref, { once: true, margin: "-80px" });
@@ -26,9 +28,16 @@ export default function Section({
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
             transition={{ duration: 0.6, delay, ease: "easeOut" }}
-            className={`section-container ${className}`}
+            className={`${fullPage ? "full-page-section" : "section-container"} ${className}`}
         >
-            {children}
+            {fullPage ? (
+                <div className="max-w-5xl mx-auto px-6 w-full">
+                    {children}
+                </div>
+            ) : (
+                children
+            )}
         </motion.section>
     );
 }
+

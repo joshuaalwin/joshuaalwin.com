@@ -11,6 +11,7 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-snap-type: y proximity;
   }
 
   body {
@@ -56,16 +57,29 @@
 
 @layer components {
   .section-heading {
-    @apply text-xl font-semibold text-foreground mb-6 flex items-center gap-3;
+    @apply text-2xl font-semibold text-foreground mb-8 flex items-center gap-3;
   }
 
   .section-heading::before {
     content: ">";
-    @apply text-terminal-green text-lg;
+    @apply text-terminal-green text-xl;
   }
 
   .section-container {
     @apply py-10 md:py-12;
+  }
+
+  .full-page-section {
+    min-height: 100vh;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 6rem;
+    padding-bottom: 2rem;
   }
 }
 
@@ -73,4 +87,20 @@
   .text-balance {
     text-wrap: balance;
   }
+}
+
+@keyframes bounce-slow {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+.animate-bounce-slow {
+  animation: bounce-slow 2s ease-in-out infinite;
 }
