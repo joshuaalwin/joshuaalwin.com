@@ -61,19 +61,19 @@ function ExperienceCard({
             }}
         >
             <motion.div
-                className="group relative rounded-xl border border-border-color/60 bg-surface/60 backdrop-blur-sm p-5 sm:p-6 transition-all duration-300 hover:bg-surface-light/50 hover:border-terminal-green/30 cursor-pointer overflow-hidden"
+                className="group relative rounded-xl border border-border-color/80 bg-surface/80 backdrop-blur-sm p-5 sm:p-6 transition-all duration-300 hover:bg-surface-light/80 hover:border-terminal-green/50 cursor-pointer flex flex-col h-full overflow-hidden"
                 whileHover={{ y: -2 }}
                 transition={{ duration: 0.2 }}
                 onClick={onClick}
             >
                 <div className="flex gap-4 sm:gap-5 items-start">
                     {/* Logo */}
-                    <div className="flex-shrink-0 w-14 h-14 rounded-xl bg-white overflow-hidden border border-border-color/80 group-hover:border-terminal-green/30 flex items-center justify-center transition-colors duration-300">
+                    <div className="flex-shrink-0 w-14 h-14 rounded-xl bg-white overflow-hidden border border-border-color/80 group-hover:border-terminal-green/40 flex items-center justify-center transition-colors duration-300">
                         {entry.logo ? (
                             <img
                                 src={entry.logo}
                                 alt={entry.company}
-                                className="w-full h-full object-contain p-1"
+                                className="w-10 h-10 object-contain"
                             />
                         ) : (
                             <span
@@ -112,21 +112,26 @@ function ExperienceCard({
                         </div>
 
                         {/* Description */}
-                        <p className="text-foreground/50 text-sm leading-[1.8] font-mono">
+                        <p
+                            className="text-foreground/70 text-sm leading-[1.6] max-w-[90%]"
+                            style={{ fontFamily: "system-ui, -apple-system, sans-serif" }}
+                        >
                             {entry.description}
                         </p>
                     </div>
                 </div>
 
+                <div className="flex-grow" />
+
                 {/* Terminal-style "view details" prompt — always visible */}
-                <div className="mt-4 pt-3 border-t border-border-color/30 flex items-center justify-between">
-                    <span className="text-terminal-green/50 text-[11px] font-mono flex items-center gap-1 group-hover:text-terminal-green/70 transition-colors duration-300">
-                        <span className="text-terminal-green/30 group-hover:text-terminal-green/50 transition-colors duration-300">{">"}</span>
-                        {" "}cat details.md
-                        <span className="inline-block w-[5px] h-[13px] bg-terminal-green/50 group-hover:bg-terminal-green/70 animate-pulse ml-0.5 transition-colors duration-300" />
+                <div className="mt-5 pt-4 border-t border-border-color/40 flex items-center justify-between">
+                    <span className="text-terminal-green/70 text-xs font-mono flex items-center gap-1.5 group-hover:text-terminal-green transition-colors duration-300 font-medium">
+                        <span className="text-terminal-green/40 group-hover:text-terminal-green/60 transition-colors duration-300">{">"}</span>
+                        {" "}cat README.md
+                        <span className="inline-block w-1.5 h-3.5 bg-terminal-green/60 group-hover:bg-terminal-green animate-pulse ml-0.5 transition-colors duration-300" />
                     </span>
                     <svg
-                        className="w-3.5 h-3.5 text-terminal-green/30 group-hover:text-terminal-green/70 group-hover:translate-x-0.5 transition-all duration-300 transform"
+                        className="w-4 h-4 text-terminal-green/40 group-hover:text-terminal-green group-hover:translate-x-1 transition-all duration-300 transform"
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
@@ -162,14 +167,15 @@ export default function ExperienceTimeline() {
                             delay={0}
                             isInView={isInView}
                         />
-                        <div className="flex flex-col gap-8">
+                        <div className="flex flex-col gap-8 h-full">
                             {professionalExperiences.map((entry, index) => (
-                                <ExperienceCard
-                                    key={entry.id}
-                                    entry={entry}
-                                    index={index}
-                                    onClick={() => setSelectedEntry(entry)}
-                                />
+                                <div key={entry.id} className="flex-1">
+                                    <ExperienceCard
+                                        entry={entry}
+                                        index={index}
+                                        onClick={() => setSelectedEntry(entry)}
+                                    />
+                                </div>
                             ))}
                         </div>
                     </div>
@@ -181,14 +187,15 @@ export default function ExperienceTimeline() {
                             delay={0.2}
                             isInView={isInView}
                         />
-                        <div className="flex flex-col gap-8">
+                        <div className="flex flex-col gap-8 h-full">
                             {academicExperiences.map((entry, index) => (
-                                <ExperienceCard
-                                    key={entry.id}
-                                    entry={entry}
-                                    index={index + professionalExperiences.length}
-                                    onClick={() => setSelectedEntry(entry)}
-                                />
+                                <div key={entry.id} className="flex-1">
+                                    <ExperienceCard
+                                        entry={entry}
+                                        index={index + professionalExperiences.length}
+                                        onClick={() => setSelectedEntry(entry)}
+                                    />
+                                </div>
                             ))}
                         </div>
                     </div>

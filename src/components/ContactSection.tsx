@@ -40,21 +40,21 @@ const contactMethods = [
 const platforms = [
     {
         label: "Medium",
-        href: "https://medium.com/@joshuaalwin",
+        href: "https://t3rminux.medium.com/",
         logo: (
             <img src="/logos/medium.png" alt="Medium" className="w-10 h-10 object-contain" />
         ),
     },
     {
         label: "Hack The Box",
-        href: "https://hackthebox.com",
+        href: "https://profile.hackthebox.com/profile/019c44fb-518d-7330-967e-ebfe73aa4aa2",
         logo: (
             <img src="/logos/hackthebox.png" alt="Hack The Box" className="w-12 h-12 object-contain" />
         ),
     },
     {
         label: "TryHackMe",
-        href: "https://tryhackme.com",
+        href: "https://tryhackme.com/p/T3rminux",
         logo: (
             <img src="/logos/tryhackme.png" alt="TryHackMe" className="w-10 h-10 object-contain" />
         ),
