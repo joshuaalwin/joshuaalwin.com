@@ -1,21 +1,21 @@
-# joshuaalwin.com
+# joshuaalwin.com 🖥️
 
-My personal portfolio site. Built to showcase my work in offensive security, certifications, and experience — without overcomplicating things.
+My personal portfolio site. Built to showcase my work in offensive security, certifications, and experience without overcomplicating things.
 
-## Why I built this
+## 💡 Why I built this
 
-I wanted a portfolio that actually reflected the kind of work I do. Most templates felt too generic, so I decided to build something from scratch with a terminal-inspired aesthetic that fits the offensive security space. The goal was to keep it clean, fast, and easy to maintain — just a static site that I can update when I need to.
+I wanted a portfolio that actually reflected the kind of work I do. Most templates felt too generic, so I decided to build something from scratch with a terminal-inspired aesthetic that fits the offensive security space. The goal was to keep it clean, fast, and easy to maintain, just a static site that I can update when I need to.
 
-I used Claude as a coding assistant throughout the process to speed up development, handle boilerplate, and iterate on the UI faster than I would have solo. The content, design decisions, and structure are mine — Claude helped me ship it quicker.
+I used Claude as a coding assistant throughout the process to speed up development, handle boilerplate, and iterate on the UI faster than I would have solo. The content, design decisions, and structure are mine, Claude helped me ship it quicker.
 
-## Stack
+## 🧰 Stack
 
-- **Next.js** (App Router) — React framework, mostly using it for the component model and static export
-- **Tailwind CSS** — utility-first styling
-- **Framer Motion** — animations and transitions
-- **Cloudflare Pages** — hosting and deployment
+- **Next.js** (App Router): React framework, mostly using it for the component model and static export
+- **Tailwind CSS**: utility-first styling
+- **Framer Motion**: animations and transitions
+- **Cloudflare Pages**: hosting and deployment
 
-## Running locally
+## ⚡ Running locally
 
 ```bash
 npm install
@@ -24,7 +24,7 @@ npm run dev
 
 Then open `http://localhost:3000`.
 
-## Deploying
+## 🚀 Deploying
 
 This is deployed on **Cloudflare Pages**. The setup is straightforward:
 
@@ -35,9 +35,9 @@ This is deployed on **Cloudflare Pages**. The setup is straightforward:
 
 Alternatively, you can export it as a fully static site if needed.
 
-## Structure
+## 📁 Structure
 
-Nothing fancy here — standard Next.js project layout:
+Nothing fancy here, standard Next.js project layout:
 
 ```
 src/
@@ -50,6 +50,6 @@ public/
 └── blog/         # Blog post thumbnails
 ```
 
-## Contact
+## 🤝 Contact
 
 Find me on [LinkedIn](https://linkedin.com/in/joshuaalwin) or [GitHub](https://github.com/joshuaalwin).
