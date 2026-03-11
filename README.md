@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# joshuaalwin.com
 
-## Getting Started
+My personal portfolio site. Built to showcase my work in offensive security, certifications, and experience — without overcomplicating things.
 
-First, run the development server:
+## Why I built this
+
+I wanted a portfolio that actually reflected the kind of work I do. Most templates felt too generic, so I decided to build something from scratch with a terminal-inspired aesthetic that fits the offensive security space. The goal was to keep it clean, fast, and easy to maintain — just a static site that I can update when I need to.
+
+I used Claude as a coding assistant throughout the process to speed up development, handle boilerplate, and iterate on the UI faster than I would have solo. The content, design decisions, and structure are mine — Claude helped me ship it quicker.
+
+## Stack
+
+- **Next.js** (App Router) — React framework, mostly using it for the component model and static export
+- **Tailwind CSS** — utility-first styling
+- **Framer Motion** — animations and transitions
+- **Cloudflare Pages** — hosting and deployment
+
+## Running locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploying
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+This is deployed on **Cloudflare Pages**. The setup is straightforward:
 
-## Learn More
+1. Connect your GitHub repo to Cloudflare Pages
+2. Set the build command to `npx next build`
+3. Set the output directory to `.next`
+4. Cloudflare handles the rest
 
-To learn more about Next.js, take a look at the following resources:
+Alternatively, you can export it as a fully static site if needed.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Nothing fancy here — standard Next.js project layout:
 
-## Deploy on Vercel
+```
+src/
+├── app/          # Next.js app router pages
+├── components/   # All UI components (Hero, About, Experience, etc.)
+└── data/         # Static data files for experience, projects, certs, blog
+public/
+├── logos/        # Company and university logos
+├── certs/        # Certification badge images
+└── blog/         # Blog post thumbnails
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Contact
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Find me on [LinkedIn](https://linkedin.com/in/joshuaalwin) or [GitHub](https://github.com/joshuaalwin).
