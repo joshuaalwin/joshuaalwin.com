@@ -31,13 +31,15 @@ const extras = [
         ),
     },
     {
-        title: "TryHackMe Top 1500",
-        subtitle: "Global ranking out of 3M+ users",
+        title: "UMD MAGE Feature",
+        subtitle: "News story highlighting my journey",
+        href: "https://mage.umd.edu/news/story/securing-the-future-joshua-alwinrsquos-cybersecurity-journey-at-mage",
         icon: (
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M8 6l4-4 4 4" />
-                <path d="M12 2v10.3" />
-                <path d="M4 13.5C4 18 8 22 12 22s8-4 8-8.5" />
+                <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
+                <path d="M18 14h-8" />
+                <path d="M15 18h-5" />
+                <path d="M10 6h8v4h-8V6Z" />
             </svg>
         ),
     },
@@ -55,6 +57,17 @@ const extras = [
             </svg>
         ),
     },
+    {
+        title: "TryHackMe Top 1500",
+        subtitle: "Global ranking out of 3M+ users",
+        icon: (
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M8 6l4-4 4 4" />
+                <path d="M12 2v10.3" />
+                <path d="M4 13.5C4 18 8 22 12 22s8-4 8-8.5" />
+            </svg>
+        ),
+    },
 ];
 
 export default function AboutSection() {
@@ -64,7 +77,7 @@ export default function AboutSection() {
     return (
         <div ref={ref}>
             {/* Two-column layout: Headline+Bio left, Education+Highlights right */}
-            <div className="grid grid-cols-1 lg:grid-cols-[1fr_0.7fr] gap-10 lg:gap-14">
+            <div className="grid grid-cols-1 lg:grid-cols-[1fr_0.7fr] gap-10 lg:gap-10">
                 {/* Left — Headline + Bio */}
                 <div>
                     <motion.div
@@ -114,21 +127,13 @@ export default function AboutSection() {
                             That same adversarial energy carries into my
                             role as a graduate teaching assistant, where I design CTF challenges
                             and hands-on labs for courses in penetration testing and cloud
-                            security. I&apos;ve also built an ML Security labs
-                            repository exploring how machine learning intersects with offensive
-                            tooling. Right now, I&apos;m deepening my expertise in{" "}
-                            <span className="text-terminal-green/70 font-semibold">AI security</span> while
-                            sharpening my existing knowledge in offensive security techniques.
+                            security.
                         </p>
 
                         <p className="text-foreground/55 text-sm leading-[2.1]">
-                            I&apos;m finishing my Master&apos;s and actively exploring full-time
-                            opportunities in application security engineering, security
-                            engineering, and offensive security. You&apos;ll also find me at
-                            security conferences like DEF CON, BSides Charm, and Identiverse,
-                            connecting with the community and staying sharp. If your team needs
-                            someone who breaks things with purpose and builds things that
-                            last &mdash;{" "}
+                            Right now, I&apos;m sharpening my offensive tradecraft across cloud,
+                            web, and AI attack surfaces. If your team needs someone who breaks
+                            things with purpose and builds things that last &mdash;{" "}
                             <span className="text-terminal-green/70 font-semibold">let&apos;s make it happen.</span>
                         </p>
                     </motion.div>
@@ -203,37 +208,60 @@ export default function AboutSection() {
 
                     {/* Extra cards */}
                     <div className="flex flex-col gap-3">
-                        {extras.map((item, index) => (
-                            <motion.div
-                                key={item.title}
-                                className="group relative rounded-lg border-l-2 border-terminal-green/30 bg-foreground/[0.03] pl-4 pr-5 py-3.5 transition-all duration-300 hover:border-terminal-green/60 hover:bg-terminal-green/[0.04]"
-                                initial={{ opacity: 0, x: 12 }}
-                                animate={
-                                    isInView
-                                        ? { opacity: 1, x: 0 }
-                                        : { opacity: 0, x: 12 }
-                                }
-                                transition={{
-                                    duration: 0.4,
-                                    delay: 0.55 + index * 0.12,
-                                    ease: "easeOut",
-                                }}
-                            >
-                                <div className="flex items-center gap-3.5">
-                                    <div className="flex-shrink-0 w-9 h-9 rounded-full bg-terminal-green/10 border border-terminal-green/20 flex items-center justify-center text-terminal-green transition-colors duration-300 group-hover:bg-terminal-green/15 group-hover:border-terminal-green/35">
-                                        {item.icon}
+                        {extras.map((item, index) => {
+                            const CardContent = (
+                                <motion.div
+                                    key={item.title}
+                                    className="group relative rounded-lg border-l-2 border-terminal-green/30 bg-foreground/[0.03] pl-4 pr-5 py-3.5 transition-all duration-300 hover:border-terminal-green/60 hover:bg-terminal-green/[0.04]"
+                                    initial={{ opacity: 0, x: 12 }}
+                                    animate={
+                                        isInView
+                                            ? { opacity: 1, x: 0 }
+                                            : { opacity: 0, x: 12 }
+                                    }
+                                    transition={{
+                                        duration: 0.4,
+                                        delay: 0.55 + index * 0.12,
+                                        ease: "easeOut",
+                                    }}
+                                >
+                                    <div className="flex items-center gap-3.5">
+                                        <div className="flex-shrink-0 w-9 h-9 rounded-full bg-terminal-green/10 border border-terminal-green/20 flex items-center justify-center text-terminal-green transition-colors duration-300 group-hover:bg-terminal-green/15 group-hover:border-terminal-green/35">
+                                            {item.icon}
+                                        </div>
+                                        <div className="min-w-0 flex-1">
+                                            <h4 className="text-foreground text-[13px] font-semibold leading-snug">
+                                                {item.title}
+                                            </h4>
+                                            <p className="text-foreground/40 text-xs mt-0.5 font-mono">
+                                                {item.subtitle}
+                                            </p>
+                                        </div>
+                                        {item.href && (
+                                            <div className="flex-shrink-0 text-terminal-green/50 opacity-0 group-hover:opacity-100 transition-opacity">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                                    <path d="M7 17l9.2-9.2M17 17V7H7"/>
+                                                </svg>
+                                            </div>
+                                        )}
                                     </div>
-                                    <div className="min-w-0">
-                                        <h4 className="text-foreground text-[13px] font-semibold leading-snug">
-                                            {item.title}
-                                        </h4>
-                                        <p className="text-foreground/40 text-xs mt-0.5 font-mono">
-                                            {item.subtitle}
-                                        </p>
-                                    </div>
-                                </div>
-                            </motion.div>
-                        ))}
+                                </motion.div>
+                            );
+
+                            return item.href ? (
+                                <a
+                                    key={item.title}
+                                    href={item.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="block"
+                                >
+                                    {CardContent}
+                                </a>
+                            ) : (
+                                <div key={item.title}>{CardContent}</div>
+                            );
+                        })}
                     </div>
                 </motion.div>
             </div>

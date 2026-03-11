@@ -16,29 +16,21 @@ const segments: Segment[] = [
     { type: "output", text: "[*] Joshua Alwin" },
     { type: "output", text: "[*] M.S. Cybersecurity — University of Maryland" },
     { type: "output", text: "[*] Teaching Assistant, Penetration Testing (Current)" },
-    { type: "output", text: "[*] Focus: Offensive Security | Security Engineering | Cloud Security | AI Security" },
     { type: "output", text: "[*] CTF Player: T3rminux" },
     { type: "output", text: "" },
     { type: "command", text: "cat /etc/skills.conf", prompt: true },
     { type: "pause", text: "" },
-    { type: "output", text: "[Offensive Security]" },
-    { type: "output", text: "  Web/API/Mobile Pentesting, Red Teaming" },
-    { type: "output", text: "  Active Directory Attacks, Cloud Pentesting (AWS/GCP/Azure)" },
-    { type: "output", text: "  Vulnerability Research, Threat Modeling (STRIDE/DREAD)" },
+    { type: "output", text: "  Web/API | Mobile | Cloud | Active Directory" },
+    { type: "output", text: "  Red Teaming | Source Code Review | Threat Modeling" },
+    { type: "output", text: "  CI/CD Security | Secure Architecture | Security Automation" },
     { type: "output", text: "" },
-    { type: "output", text: "[Security Engineering]" },
-    { type: "output", text: "  Python, React, CI/CD Security (SAST/SCA)" },
-    { type: "output", text: "  Burp Suite, Cobalt Strike, Metasploit, BloodHound" },
-    { type: "output", text: "  Nmap, Frida, ScoutSuite, Terraform" },
-    { type: "output", text: "" },
-    { type: "command", text: "hashcat --show credentials.db", prompt: true },
+    { type: "command", text: "hashcat --show hashes.txt", prompt: true },
     { type: "pause", text: "" },
     { type: "output", text: "[+] OSCP+ ............... OffSec [CRACKED]" },
     { type: "output", text: "[+] OSWP ................ OffSec [CRACKED]" },
     { type: "output", text: "[+] CRTP ................ Altered Security [CRACKED]" },
     { type: "output", text: "[+] AWS SAA ............. Amazon Web Services [CRACKED]" },
-    { type: "output", text: "[+] CEH Practical ....... EC-Council [CRACKED]" },
-    { type: "output", text: "[+] CMPen iOS ........... The SecOps Group [CRACKED]" },
+    { type: "output", text: "[+] CMPEN-IOS ........... The SecOps Group [CRACKED]" },
     { type: "output", text: "" },
 ];
 
@@ -131,9 +123,9 @@ export default function TerminalCodeBlock() {
             </div>
 
             {/* Terminal content */}
-            <div className="p-4 font-mono text-[11px] leading-[1.6] overflow-hidden">
+            <div className="p-4 font-mono text-[11px] leading-[1.6] overflow-x-hidden overflow-y-auto max-h-[70vh]">
                 {lines.map((line, i) => (
-                    <div key={i} className="whitespace-pre">
+                    <div key={i} className="whitespace-pre-wrap break-all sm:break-words">
                         {line.isPrompt ? (
                             <>
                                 <span className="text-terminal-green">t3rminux@kali</span>
@@ -162,7 +154,7 @@ export default function TerminalCodeBlock() {
                         }}
                     />
                 ) : (
-                    <div className="whitespace-pre">
+                    <div className="whitespace-pre-wrap break-all sm:break-words">
                         <span className="text-terminal-green">t3rminux@kali</span>
                         <span className="text-foreground/50">:</span>
                         <span className="text-blue-400">~</span>

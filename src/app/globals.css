@@ -75,8 +75,15 @@
     align-items: center;
     position: relative;
     overflow: visible;
-    padding-top: 6rem;
-    padding-bottom: 6rem;
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+
+  @media (min-width: 1280px) {
+    .full-page-section {
+      padding-top: 6rem;
+      padding-bottom: 6rem;
+    }
   }
 }
 

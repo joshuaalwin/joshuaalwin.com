@@ -61,19 +61,19 @@ function ExperienceCard({
             }}
         >
             <motion.div
-                className="group relative rounded-xl border border-border-color/80 bg-surface/80 backdrop-blur-sm p-5 sm:p-6 transition-all duration-300 hover:bg-surface-light/80 hover:border-terminal-green/50 cursor-pointer flex flex-col h-full overflow-hidden"
+                className="group relative rounded-xl border border-border-color/80 bg-surface/80 backdrop-blur-sm p-4 transition-all duration-300 hover:bg-surface-light/80 hover:border-terminal-green/50 cursor-pointer flex flex-col h-full overflow-hidden"
                 whileHover={{ y: -2 }}
                 transition={{ duration: 0.2 }}
                 onClick={onClick}
             >
-                <div className="flex gap-4 sm:gap-5 items-start">
+                <div className="flex gap-3 items-start">
                     {/* Logo */}
-                    <div className="flex-shrink-0 w-14 h-14 rounded-xl bg-white overflow-hidden border border-border-color/80 group-hover:border-terminal-green/40 flex items-center justify-center transition-colors duration-300">
+                    <div className="flex-shrink-0 w-11 h-11 rounded-lg bg-white overflow-hidden border border-border-color/80 group-hover:border-terminal-green/40 flex items-center justify-center transition-colors duration-300">
                         {entry.logo ? (
                             <img
                                 src={entry.logo}
                                 alt={entry.company}
-                                className="w-10 h-10 object-contain"
+                                className="w-8 h-8 object-contain"
                             />
                         ) : (
                             <span
@@ -91,10 +91,10 @@ function ExperienceCard({
                     {/* Content */}
                     <div className="flex-1 min-w-0">
                         {/* Header */}
-                        <div className="flex flex-col gap-1 mb-3">
+                        <div className="flex flex-col gap-0.5 mb-2">
                             <div>
                                 <h3
-                                    className="text-foreground font-semibold text-base leading-snug"
+                                    className="text-foreground font-semibold text-sm leading-snug"
                                     style={{
                                         fontFamily:
                                             "system-ui, -apple-system, sans-serif",
@@ -102,7 +102,7 @@ function ExperienceCard({
                                 >
                                     {entry.role}
                                 </h3>
-                                <p className="text-terminal-green/60 text-sm mt-1 transition-colors duration-300 group-hover:text-terminal-green/80 font-mono">
+                                <p className="text-terminal-green/60 text-xs mt-0.5 transition-colors duration-300 group-hover:text-terminal-green/80 font-mono">
                                     @ {entry.company}
                                 </p>
                             </div>
@@ -113,7 +113,7 @@ function ExperienceCard({
 
                         {/* Description */}
                         <p
-                            className="text-foreground/70 text-sm leading-[1.6] max-w-[90%]"
+                            className="text-foreground/70 text-xs leading-[1.5] max-w-[90%]"
                             style={{ fontFamily: "system-ui, -apple-system, sans-serif" }}
                         >
                             {entry.description}
@@ -124,7 +124,7 @@ function ExperienceCard({
                 <div className="flex-grow" />
 
                 {/* Terminal-style "view details" prompt — always visible */}
-                <div className="mt-5 pt-4 border-t border-border-color/40 flex items-center justify-between">
+                <div className="mt-3 pt-3 border-t border-border-color/40 flex items-center justify-between">
                     <span className="text-terminal-green/70 text-xs font-mono flex items-center gap-1.5 group-hover:text-terminal-green transition-colors duration-300 font-medium">
                         <span className="text-terminal-green/40 group-hover:text-terminal-green/60 transition-colors duration-300">{">"}</span>
                         {" "}cat README.md
@@ -159,7 +159,7 @@ export default function ExperienceTimeline() {
     return (
         <>
             <div ref={containerRef}>
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-20">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10">
                     {/* Professional Experience Column */}
                     <div>
                         <ColumnHeader
@@ -167,7 +167,7 @@ export default function ExperienceTimeline() {
                             delay={0}
                             isInView={isInView}
                         />
-                        <div className="flex flex-col gap-8 h-full">
+                        <div className="flex flex-col gap-4 h-full">
                             {professionalExperiences.map((entry, index) => (
                                 <div key={entry.id} className="flex-1">
                                     <ExperienceCard
@@ -187,7 +187,7 @@ export default function ExperienceTimeline() {
                             delay={0.2}
                             isInView={isInView}
                         />
-                        <div className="flex flex-col gap-8 h-full">
+                        <div className="flex flex-col gap-4 h-full">
                             {academicExperiences.map((entry, index) => (
                                 <div key={entry.id} className="flex-1">
                                     <ExperienceCard

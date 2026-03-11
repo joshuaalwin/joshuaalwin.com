@@ -31,7 +31,7 @@ export default function Section({
             className={`${fullPage ? "full-page-section" : "section-container"} ${className}`}
         >
             {fullPage ? (
-                <div className="max-w-7xl mx-auto px-6 w-full">
+                <div className="max-w-6xl mx-auto px-6 w-full">
                     {children}
                 </div>
             ) : (

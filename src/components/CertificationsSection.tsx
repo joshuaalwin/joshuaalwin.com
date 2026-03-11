@@ -16,7 +16,7 @@ export default function CertificationsSection() {
                 {certifications.map((cert, index) => (
                     <motion.div
                         key={cert.id}
-                        className={`group relative rounded-xl border bg-surface/50 p-7 transition-all duration-300 hover:bg-surface-light/40 hover:-translate-y-1 flex flex-col ${cert.certificateImage ? "cursor-pointer" : ""} ${cert.expired
+                        className={`group relative rounded-xl border bg-surface/50 p-5 lg:p-7 transition-all duration-300 hover:bg-surface-light/40 hover:-translate-y-1 flex flex-col ${cert.certificateImage ? "cursor-pointer" : ""} ${cert.expired
                             ? "border-border-color/30 opacity-60 hover:opacity-80"
                             : "border-border-color/60 hover:border-terminal-green/20"
                             }`}
@@ -39,7 +39,7 @@ export default function CertificationsSection() {
                                 <img
                                     src={cert.badge}
                                     alt={cert.name}
-                                    className="w-28 h-28 object-contain rounded-lg transition-transform duration-300 group-hover:scale-105"
+                                    className="w-20 h-20 lg:w-28 lg:h-28 object-contain rounded-lg transition-transform duration-300 group-hover:scale-105"
                                 />
                             </div>
                         )}
@@ -47,7 +47,7 @@ export default function CertificationsSection() {
                         {/* Issuer initial fallback when no badge */}
                         {!cert.badge && (
                             <div className="flex justify-center mb-4">
-                                <div className="w-28 h-28 rounded-lg bg-background border border-border-color/50 flex items-center justify-center">
+                                <div className="w-20 h-20 lg:w-28 lg:h-28 rounded-lg bg-background border border-border-color/50 flex items-center justify-center">
                                     <span
                                         className="text-3xl font-bold text-text-muted/60"
                                         style={{

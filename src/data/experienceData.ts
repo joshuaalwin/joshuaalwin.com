@@ -20,7 +20,7 @@ export const experiences: ExperienceEntry[] = [
         company: "Google LLC",
         dateRange: "May 2025 – Aug 2025",
         description:
-            "Embedded with the Mandiant Red Team conducting offensive security engagements for Fortune 500 clients. Built internal tooling used in production red team operations and identified critical vulnerabilities across consumer platforms serving millions of users.",
+            "Worked as a Security Consultant Intern on Mandiant's Red Team conducting offensive security engagements against Fortune 500 clients. Developed internal tooling adopted in production red team operations and identified critical vulnerabilities across consumer platforms serving millions of users.",
         category: "professional",
         logo: "/logos/google.svg",
         expandedDescription:
@@ -52,7 +52,7 @@ export const experiences: ExperienceEntry[] = [
         company: "KPMG",
         dateRange: "Jul 2022 – Jul 2024",
         description:
-            "Delivered 150+ security assessments across web, API, mobile, and cloud environments for Fortune 500 clients in European and Asian banking sectors. Integrated security tooling into CI/CD pipelines and led threat modeling for applications processing over 1M daily transactions.",
+            "Worked as an Offensive Security Consultant delivering 100+ security assessments, red team engagements, and source code reviews across Web, Networks, API, mobile, Thick/Thin Client, and cloud environments for Fortune 500 clients based in Europe and Asia.",
         category: "professional",
         logo: "/logos/kpmg.svg",
         expandedDescription:
@@ -89,11 +89,11 @@ export const experiences: ExperienceEntry[] = [
     {
         id: "umd-pentest",
         initial: "U",
-        role: "Teaching Assistant, Penetration Testing",
+        role: "Teaching Assistant, Penetration Testing (ENPM634)",
         company: "University of Maryland",
         dateRange: "Jan 2026 – Present",
         description:
-            "Supporting graduate-level penetration testing coursework, assisting students with hands-on labs and technical concepts across offensive security domains.",
+            "Supporting the graduate-level penetration testing coursework at the University of Maryland by assisting students with hands-on labs and technical concepts, while designing and building CTF challenges and practical lab environments across offensive security domains.",
         category: "academic",
         logo: "/logos/UMD.png",
         expandedDescription:
@@ -102,6 +102,8 @@ export const experiences: ExperienceEntry[] = [
             "Guiding students through hands-on labs covering network exploitation, web application testing, and Active Directory attacks",
             "Providing technical mentorship on offensive tooling, methodology, and professional report writing",
             "Helping develop and refine lab environments that simulate real-world enterprise infrastructure",
+            "Designed and deployed a full CTF competition for the class, authoring challenges spanning infrastructure exploitation, cloud security, and AI/ML attack vectors",
+            "Developed hands-on practical assignments for in-class use, covering topics including firewall evasion and network defense bypass techniques",
         ],
         tools: [
             "Kali Linux",
@@ -116,16 +118,17 @@ export const experiences: ExperienceEntry[] = [
     {
         id: "umd-cloud",
         initial: "U",
-        role: "Teaching Assistant, Cloud Security",
+        role: "Teaching Assistant, Cloud Security (ENPM665)",
         company: "University of Maryland",
         dateRange: "Jan 2025 – Jan 2026",
         description:
-            "Led lab sessions and supported coursework for graduate cloud security, covering attack surfaces across AWS, GCP, and Azure environments.",
+            "Supported graduate-level cloud security coursework at the University of Maryland, guiding students through attack surfaces and hands-on labs across AWS, GCP, and Azure environments",
         category: "academic",
         logo: "/logos/UMD.png",
         expandedDescription:
-            "Led lab sessions for a graduate-level cloud security course, introducing students to cloud-native attack surfaces and defense strategies across all three major cloud providers.",
+            "Developed and administered multiple hands-on practical assignments including AWS configuration reviews, multi-cloud labs spanning AWS and GCP, CloudTrail log analysis, and Microsoft Azure security exercises.",
         highlights: [
+            "Led a full instructor-led session on AWS exploitation, delivering lectures and guiding students through hands-on exercises using CloudGoat and offensive tooling such as PACU",
             "Led hands-on lab sessions covering cloud misconfigurations, IAM exploitation, and serverless attack vectors",
             "Supported coursework spanning AWS, GCP, and Azure security, covering identity and access management through to network security controls",
             "Helped students understand real-world cloud breach scenarios and defensive architectures",

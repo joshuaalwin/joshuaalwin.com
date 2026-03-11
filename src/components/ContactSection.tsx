@@ -6,8 +6,8 @@ import { motion, useInView } from "framer-motion";
 const contactMethods = [
     {
         label: "Email",
-        value: "joshuaalwin@outlook.com",
-        href: "mailto:joshuaalwin@outlook.com",
+        value: "jalwin327@gmail.com",
+        href: "mailto:jalwin327@gmail.com",
         icon: (
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <rect width="20" height="16" x="2" y="4" rx="2" />
@@ -68,7 +68,7 @@ export default function ContactSection() {
     return (
         <div ref={ref}>
             {/* Two-column layout */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
                 {/* Left — Headline + Contact methods */}
                 <div>
                     {/* Headline */}
@@ -173,27 +173,28 @@ export default function ContactSection() {
                             </p>
                             <p className="text-foreground/50 mt-1 flex items-center gap-2">
                                 <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
-                                Open to AppSec, Security Engineering &amp; Offensive Security roles
+                                Open to Offensive Security &amp; Security Engineering roles
                             </p>
                             <p className="text-foreground/50 flex items-center gap-2">
                                 <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
-                                Available for research collaborations
+                                Available for offensive security projects &amp; collaborations
                             </p>
                             <p className="text-foreground/50 flex items-center gap-2">
                                 <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
-                                CTF team invites welcome
+                                Open to speaking & workshop opportunities
+
                             </p>
                             <p className="text-terminal-green/60 mt-4">
                                 <span className="text-terminal-green">$</span> echo $LOCATION
                             </p>
                             <p className="text-foreground/50 mt-1">
-                                College Park, MD / Open to remote
+                                Based in DC | Open to relocation &amp; remote
                             </p>
                             <p className="text-terminal-green/60 mt-4">
                                 <span className="text-terminal-green">$</span> echo $RESPONSE_TIME
                             </p>
                             <p className="text-foreground/50 mt-1">
-                                Usually within 24 hours ⚡
+                                Faster than a reverse shell callback ⚡
                             </p>
                             <p className="text-terminal-green/60 mt-4">
                                 <span className="text-terminal-green">$</span>{" "}

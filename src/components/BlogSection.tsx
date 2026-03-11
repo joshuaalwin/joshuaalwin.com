@@ -10,14 +10,14 @@ export default function BlogSection() {
 
     return (
         <div ref={ref}>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {blogPosts.map((post, index) => (
                     <motion.a
                         key={post.id}
                         href={post.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group rounded-xl border border-border-color/60 bg-surface/50 overflow-hidden transition-all duration-300 hover:border-terminal-green/25 hover:bg-surface-light/40 block"
+                        className="group rounded-lg border border-border-color/60 bg-surface/50 overflow-hidden transition-all duration-300 hover:border-terminal-green/25 hover:bg-surface-light/40 block"
                         initial={{ opacity: 0, y: 16 }}
                         animate={
                             isInView
@@ -32,7 +32,7 @@ export default function BlogSection() {
                         whileHover={{ y: -3 }}
                     >
                         {/* Thumbnail */}
-                        <div className="relative aspect-[16/10] overflow-hidden">
+                        <div className="relative aspect-[16/9] overflow-hidden">
                             <img
                                 src={post.thumbnail}
                                 alt={post.title}
@@ -42,15 +42,15 @@ export default function BlogSection() {
                             <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-60" />
 
                             {/* Date badge */}
-                            <span className="absolute top-3 right-3 text-[10px] font-mono text-foreground/50 bg-background/70 backdrop-blur-sm px-2 py-0.5 rounded border border-border-color/30">
+                            <span className="absolute top-2 right-2 text-[9px] font-mono text-foreground/50 bg-background/70 backdrop-blur-sm px-1.5 py-0.5 rounded border border-border-color/30">
                                 {post.date}
                             </span>
                         </div>
 
                         {/* Content */}
-                        <div className="p-4">
+                        <div className="p-3">
                             <h3
-                                className="text-foreground font-semibold text-sm leading-snug mb-2 transition-colors duration-300 group-hover:text-terminal-green/90 line-clamp-2"
+                                className="text-foreground font-semibold text-xs leading-snug mb-1 transition-colors duration-300 group-hover:text-terminal-green/90 line-clamp-2"
                                 style={{
                                     fontFamily:
                                         "system-ui, -apple-system, sans-serif",
@@ -58,12 +58,12 @@ export default function BlogSection() {
                             >
                                 {post.title}
                             </h3>
-                            <p className="text-foreground/40 text-xs leading-relaxed font-mono line-clamp-2">
+                            <p className="text-foreground/40 text-[11px] leading-relaxed font-mono line-clamp-2">
                                 {post.description}
                             </p>
 
                             {/* Read more */}
-                            <div className="mt-3 flex items-center gap-1.5 text-terminal-green/50 text-[11px] font-mono transition-colors duration-300 group-hover:text-terminal-green/80">
+                            <div className="mt-2 flex items-center gap-1.5 text-terminal-green/50 text-[10px] font-mono transition-colors duration-300 group-hover:text-terminal-green/80">
                                 <span>Read on Medium</span>
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"

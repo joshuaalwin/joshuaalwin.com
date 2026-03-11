@@ -10,11 +10,11 @@ export default function ProjectsSection() {
 
     return (
         <div ref={ref}>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {projects.map((project, index) => (
                     <motion.div
                         key={project.id}
-                        className="group relative rounded-xl border border-border-color/40 bg-surface/40 p-6 transition-all duration-300 hover:border-terminal-green/30 hover:bg-terminal-green/[0.03] hover:shadow-[0_0_20px_rgba(0,255,0,0.05)] flex flex-col"
+                        className="group relative rounded-xl border border-border-color/40 bg-surface/40 p-4 transition-all duration-300 hover:border-terminal-green/30 hover:bg-terminal-green/[0.03] hover:shadow-[0_0_20px_rgba(0,255,0,0.05)] flex flex-col"
                         initial={{ opacity: 0, y: 20 }}
                         animate={
                             isInView
@@ -28,13 +28,13 @@ export default function ProjectsSection() {
                         }}
                     >
                         {/* Header row: icon + badges */}
-                        <div className="flex items-center justify-between mb-4">
+                        <div className="flex items-center justify-between mb-2">
                             {/* Folder icon */}
-                            <div className="w-10 h-10 rounded-lg bg-terminal-green/10 border border-terminal-green/20 flex items-center justify-center text-terminal-green/70 group-hover:bg-terminal-green/15 group-hover:border-terminal-green/35 transition-colors duration-300">
+                            <div className="w-8 h-8 rounded-lg bg-terminal-green/10 border border-terminal-green/20 flex items-center justify-center text-terminal-green/70 group-hover:bg-terminal-green/15 group-hover:border-terminal-green/35 transition-colors duration-300">
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"
-                                    width="20"
-                                    height="20"
+                                    width="16"
+                                    height="16"
                                     viewBox="0 0 24 24"
                                     fill="none"
                                     stroke="currentColor"
@@ -78,8 +78,8 @@ export default function ProjectsSection() {
                         </div>
 
                         {/* Title & Organization */}
-                        <div className="mb-3 flex items-center flex-wrap gap-x-3 gap-y-2">
-                            <h3 className="text-foreground text-base font-semibold group-hover:text-terminal-green/90 transition-colors duration-300">
+                        <div className="mb-2 flex items-center flex-wrap gap-x-3 gap-y-1">
+                            <h3 className="text-foreground text-sm font-semibold group-hover:text-terminal-green/90 transition-colors duration-300">
                                 {project.title}
                             </h3>
                             {project.org && (
@@ -94,12 +94,12 @@ export default function ProjectsSection() {
                         </div>
 
                         {/* Description */}
-                        <p className="text-foreground/45 text-sm leading-relaxed font-mono mb-5 flex-1">
+                        <p className="text-foreground/45 text-xs leading-relaxed font-mono mb-3 flex-1">
                             {project.description}
                         </p>
 
                         {/* Tags */}
-                        <div className="flex flex-wrap gap-2 mb-4">
+                        <div className="flex flex-wrap gap-1.5 mb-3">
                             {project.tags.map((tag) => (
                                 <span
                                     key={tag}

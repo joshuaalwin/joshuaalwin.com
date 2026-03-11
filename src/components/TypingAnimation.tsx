@@ -5,9 +5,10 @@ import { motion } from "framer-motion";
 
 const phrases = [
     "Offensive Security Professional",
+    "Application Security Engineer",
     "Red Team Operator",
-    "Cloud & AppSec Specialist",
-    "AI Security Researcher",
+    "Cloud Security Engineer",
+    "AI Security Practioner",
 ];
 
 const TYPING_SPEED = 55;
