@@ -14,7 +14,7 @@ export default function ProjectsSection() {
                 {projects.map((project, index) => (
                     <motion.div
                         key={project.id}
-                        className="group relative rounded-xl border border-border-color/40 bg-surface/40 p-4 transition-all duration-300 hover:border-terminal-green/30 hover:bg-terminal-green/[0.03] hover:shadow-[0_0_20px_rgba(0,255,0,0.05)] flex flex-col"
+                        className="group relative rounded-xl border border-border-color/40 bg-surface/40 p-5 transition-all duration-300 hover:border-terminal-green/30 hover:bg-terminal-green/[0.03] hover:shadow-[0_0_20px_rgba(0,255,0,0.05)] flex flex-col"
                         initial={{ opacity: 0, y: 20 }}
                         animate={
                             isInView
@@ -30,7 +30,7 @@ export default function ProjectsSection() {
                         {/* Header row: icon + badges */}
                         <div className="flex items-center justify-between mb-2">
                             {/* Folder icon */}
-                            <div className="w-8 h-8 rounded-lg bg-terminal-green/10 border border-terminal-green/20 flex items-center justify-center text-terminal-green/70 group-hover:bg-terminal-green/15 group-hover:border-terminal-green/35 transition-colors duration-300">
+                            <div className="w-9 h-9 rounded-lg bg-terminal-green/10 border border-terminal-green/20 flex items-center justify-center text-terminal-green/70 group-hover:bg-terminal-green/15 group-hover:border-terminal-green/35 transition-colors duration-300">
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"
                                     width="16"
@@ -79,7 +79,7 @@ export default function ProjectsSection() {
 
                         {/* Title & Organization */}
                         <div className="mb-2 flex items-center flex-wrap gap-x-3 gap-y-1">
-                            <h3 className="text-foreground text-sm font-semibold group-hover:text-terminal-green/90 transition-colors duration-300">
+                            <h3 className="text-foreground text-[15px] font-semibold group-hover:text-terminal-green/90 transition-colors duration-300">
                                 {project.title}
                             </h3>
                             {project.org && (
@@ -94,7 +94,7 @@ export default function ProjectsSection() {
                         </div>
 
                         {/* Description */}
-                        <p className="text-foreground/45 text-xs leading-relaxed font-mono mb-3 flex-1">
+                        <p className="text-foreground/45 text-[13px] leading-relaxed font-mono mb-3 flex-1">
                             {project.description}
                         </p>
 
@@ -103,7 +103,7 @@ export default function ProjectsSection() {
                             {project.tags.map((tag) => (
                                 <span
                                     key={tag}
-                                    className="text-[10px] font-mono uppercase tracking-wider text-terminal-green/50 bg-terminal-green/[0.06] border border-terminal-green/15 px-2 py-0.5 rounded"
+                                    className="text-[11px] font-mono uppercase tracking-wider text-terminal-green/50 bg-terminal-green/[0.06] border border-terminal-green/15 px-2 py-0.5 rounded"
                                 >
                                     {tag}
                                 </span>

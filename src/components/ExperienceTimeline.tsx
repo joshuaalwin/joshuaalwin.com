@@ -61,14 +61,14 @@ function ExperienceCard({
             }}
         >
             <motion.div
-                className="group relative rounded-xl border border-border-color/80 bg-surface/80 backdrop-blur-sm p-4 transition-all duration-300 hover:bg-surface-light/80 hover:border-terminal-green/50 cursor-pointer flex flex-col h-full overflow-hidden"
+                className="group relative rounded-xl border border-border-color/80 bg-surface/80 backdrop-blur-sm p-5 transition-all duration-300 hover:bg-surface-light/80 hover:border-terminal-green/50 cursor-pointer flex flex-col h-full overflow-hidden"
                 whileHover={{ y: -2 }}
                 transition={{ duration: 0.2 }}
                 onClick={onClick}
             >
-                <div className="flex gap-3 items-start">
+                <div className="flex gap-4 items-start">
                     {/* Logo */}
-                    <div className="flex-shrink-0 w-11 h-11 rounded-lg bg-white overflow-hidden border border-border-color/80 group-hover:border-terminal-green/40 flex items-center justify-center transition-colors duration-300">
+                    <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-white overflow-hidden border border-border-color/80 group-hover:border-terminal-green/40 flex items-center justify-center transition-colors duration-300">
                         {entry.logo ? (
                             <img
                                 src={entry.logo}
@@ -94,7 +94,7 @@ function ExperienceCard({
                         <div className="flex flex-col gap-0.5 mb-2">
                             <div>
                                 <h3
-                                    className="text-foreground font-semibold text-sm leading-snug"
+                                    className="text-foreground font-semibold text-[15px] leading-snug"
                                     style={{
                                         fontFamily:
                                             "system-ui, -apple-system, sans-serif",
@@ -102,7 +102,7 @@ function ExperienceCard({
                                 >
                                     {entry.role}
                                 </h3>
-                                <p className="text-terminal-green/60 text-xs mt-0.5 transition-colors duration-300 group-hover:text-terminal-green/80 font-mono">
+                                <p className="text-terminal-green/60 text-[13px] mt-0.5 transition-colors duration-300 group-hover:text-terminal-green/80 font-mono">
                                     @ {entry.company}
                                 </p>
                             </div>
@@ -113,7 +113,7 @@ function ExperienceCard({
 
                         {/* Description */}
                         <p
-                            className="text-foreground/70 text-xs leading-[1.5] max-w-[90%]"
+                            className="text-foreground/70 text-[13px] leading-[1.6] max-w-[90%]"
                             style={{ fontFamily: "system-ui, -apple-system, sans-serif" }}
                         >
                             {entry.description}

@@ -11,7 +11,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "t3rminux | Offensive Security Professional",
+  title: "Joshua Alwin | Offensive Security Professional",
   description:
     "Offensive Security Professional with expertise in red team operations, penetration testing, cloud & application security, and AI security research.",
   keywords: [

@@ -12,11 +12,11 @@ export default function CertificationsSection() {
 
     return (
         <div ref={ref}>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {certifications.map((cert, index) => (
                     <motion.div
                         key={cert.id}
-                        className={`group relative rounded-xl border bg-surface/50 p-5 lg:p-7 transition-all duration-300 hover:bg-surface-light/40 hover:-translate-y-1 flex flex-col ${cert.certificateImage ? "cursor-pointer" : ""} ${cert.expired
+                        className={`group relative rounded-xl border bg-surface/50 p-4 lg:p-5 transition-all duration-300 hover:bg-surface-light/40 hover:-translate-y-1 flex flex-col ${cert.certificateImage ? "cursor-pointer hover:shadow-[0_0_15px_rgba(0,255,0,0.12)]" : ""} ${cert.expired
                             ? "border-border-color/30 opacity-60 hover:opacity-80"
                             : "border-border-color/60 hover:border-terminal-green/20"
                             }`}
@@ -35,19 +35,19 @@ export default function CertificationsSection() {
                     >
                         {/* Badge image */}
                         {cert.badge && (
-                            <div className="flex justify-center mb-4">
+                            <div className="flex justify-center mb-3">
                                 <img
                                     src={cert.badge}
                                     alt={cert.name}
-                                    className="w-20 h-20 lg:w-28 lg:h-28 object-contain rounded-lg transition-transform duration-300 group-hover:scale-105"
+                                    className={`w-16 h-16 lg:w-20 lg:h-20 object-contain rounded-lg transition-all duration-300 group-hover:scale-105 ${cert.certificateImage ? "group-hover:drop-shadow-[0_0_8px_rgba(0,255,0,0.25)]" : ""}`}
                                 />
                             </div>
                         )}
 
                         {/* Issuer initial fallback when no badge */}
                         {!cert.badge && (
-                            <div className="flex justify-center mb-4">
-                                <div className="w-20 h-20 lg:w-28 lg:h-28 rounded-lg bg-background border border-border-color/50 flex items-center justify-center">
+                            <div className="flex justify-center mb-3">
+                                <div className="w-16 h-16 lg:w-20 lg:h-20 rounded-lg bg-background border border-border-color/50 flex items-center justify-center">
                                     <span
                                         className="text-3xl font-bold text-text-muted/60"
                                         style={{
@@ -65,7 +65,7 @@ export default function CertificationsSection() {
                         )}
 
                         {/* Header */}
-                        <div className="mb-3 text-center">
+                        <div className="mb-2 text-center">
                             <h3
                                 className="text-foreground font-semibold text-[15px] leading-snug transition-colors duration-300 group-hover:text-terminal-green/90"
                                 style={{
@@ -81,7 +81,7 @@ export default function CertificationsSection() {
                         </div>
 
                         {/* Date & Status */}
-                        <div className="flex items-center justify-center gap-2 mb-3 flex-wrap">
+                        <div className="flex items-center justify-center gap-2 mb-2 flex-wrap">
                             {cert.issued && (
                                 <span className="text-text-muted text-xs font-mono px-2.5 py-1 rounded bg-surface-light/60 border border-border-color/40">
                                     {cert.issued}
@@ -101,7 +101,7 @@ export default function CertificationsSection() {
 
                         {/* Skills */}
                         {cert.skills && cert.skills.length > 0 && (
-                            <div className="flex flex-wrap gap-1 justify-center mb-3 mt-auto">
+                            <div className="flex flex-wrap gap-1 justify-center mb-2 mt-auto">
                                 {cert.skills.slice(0, 3).map((skill) => (
                                     <span
                                         key={skill}
@@ -118,9 +118,9 @@ export default function CertificationsSection() {
                             </div>
                         )}
 
-                        {/* Verify link */}
-                        {cert.credentialUrl && (
-                            <div className="text-center mt-auto pt-2">
+                        {/* Action buttons */}
+                        <div className="flex items-center justify-center gap-2 mt-auto pt-2">
+                            {cert.credentialUrl && (
                                 <a
                                     href={cert.credentialUrl}
                                     target="_blank"
@@ -129,22 +129,22 @@ export default function CertificationsSection() {
                                     onClick={(e) => e.stopPropagation()}
                                 >
                                     <span>Verify</span>
-                                    <svg
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        width="10"
-                                        height="10"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="2"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    >
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                         <path d="M7 17l9.2-9.2M17 17V7.8H7.8" />
                                     </svg>
                                 </a>
-                            </div>
-                        )}
+                            )}
+                            {cert.certificateImage && (
+                                <span className="inline-flex items-center gap-1.5 text-foreground/40 text-[12px] font-mono px-3 py-1 rounded-full border border-border-color/30 bg-surface-light/30 transition-all duration-300 group-hover:text-terminal-green/70 group-hover:border-terminal-green/30 group-hover:bg-terminal-green/[0.04]">
+                                    <span>View Cert</span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                                        <circle cx="8.5" cy="8.5" r="1.5" />
+                                        <polyline points="21 15 16 10 5 21" />
+                                    </svg>
+                                </span>
+                            )}
+                        </div>
                     </motion.div>
                 ))}
             </div>
