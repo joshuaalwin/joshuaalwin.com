@@ -122,7 +122,7 @@ export const experiences: ExperienceEntry[] = [
         company: "University of Maryland",
         dateRange: "Jan 2025 – Jan 2026",
         description:
-            "Supported graduate-level cloud security coursework at the University of Maryland, guiding students through attack surfaces and hands-on labs across AWS, GCP, and Azure environments",
+            "Supported graduate-level cloud security coursework at the University of Maryland by developing hands-on labs and delivering lectures across AWS, GCP, and Azure, while curating practical assignments on cloud penetration testing, compliance benchmarking, and incident response.",
         category: "academic",
         logo: "/logos/UMD.png",
         expandedDescription:

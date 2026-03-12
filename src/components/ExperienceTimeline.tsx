@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { Fragment, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { experiences, ExperienceEntry } from "@/data/experienceData";
 import ExperienceModal from "@/components/ExperienceModal";
@@ -23,7 +23,7 @@ function ColumnHeader({
 }) {
     return (
         <motion.div
-            className="flex items-center gap-3 mb-6"
+            className="flex items-center gap-3 mb-2"
             initial={{ opacity: 0, y: 8 }}
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
             transition={{ duration: 0.5, delay }}
@@ -51,7 +51,7 @@ function ExperienceCard({
     return (
         <motion.div
             ref={ref}
-            className="relative"
+            className="relative h-full"
             initial={{ opacity: 0, y: 16 }}
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
             transition={{
@@ -159,46 +159,57 @@ export default function ExperienceTimeline() {
     return (
         <>
             <div ref={containerRef}>
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10">
-                    {/* Professional Experience Column */}
-                    <div>
-                        <ColumnHeader
-                            label="Professional Experience"
-                            delay={0}
-                            isInView={isInView}
-                        />
-                        <div className="flex flex-col gap-4 h-full">
-                            {professionalExperiences.map((entry, index) => (
-                                <div key={entry.id} className="flex-1">
-                                    <ExperienceCard
-                                        entry={entry}
-                                        index={index}
-                                        onClick={() => setSelectedEntry(entry)}
-                                    />
-                                </div>
-                            ))}
-                        </div>
-                    </div>
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-10 gap-y-4">
+                    {/* Column Headers */}
+                    <ColumnHeader
+                        label="Professional Experience"
+                        delay={0}
+                        isInView={isInView}
+                    />
+                    <ColumnHeader
+                        label="Teaching & Academic"
+                        delay={0.2}
+                        isInView={isInView}
+                    />
 
-                    {/* Teaching & Academic Column */}
-                    <div>
-                        <ColumnHeader
-                            label="Teaching & Academic"
-                            delay={0.2}
-                            isInView={isInView}
-                        />
-                        <div className="flex flex-col gap-4 h-full">
-                            {academicExperiences.map((entry, index) => (
-                                <div key={entry.id} className="flex-1">
-                                    <ExperienceCard
-                                        entry={entry}
-                                        index={index + professionalExperiences.length}
-                                        onClick={() => setSelectedEntry(entry)}
-                                    />
-                                </div>
-                            ))}
-                        </div>
-                    </div>
+                    {/* Interleaved experience rows */}
+                    {Array.from({
+                        length: Math.max(
+                            professionalExperiences.length,
+                            academicExperiences.length
+                        ),
+                    }).map((_, i) => (
+                        <Fragment key={i}>
+                            {professionalExperiences[i] ? (
+                                <ExperienceCard
+                                    entry={professionalExperiences[i]}
+                                    index={i}
+                                    onClick={() =>
+                                        setSelectedEntry(
+                                            professionalExperiences[i]
+                                        )
+                                    }
+                                />
+                            ) : (
+                                <div />
+                            )}
+                            {academicExperiences[i] ? (
+                                <ExperienceCard
+                                    entry={academicExperiences[i]}
+                                    index={
+                                        i + professionalExperiences.length
+                                    }
+                                    onClick={() =>
+                                        setSelectedEntry(
+                                            academicExperiences[i]
+                                        )
+                                    }
+                                />
+                            ) : (
+                                <div />
+                            )}
+                        </Fragment>
+                    ))}
                 </div>
             </div>
 
